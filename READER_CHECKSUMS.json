@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": "LatticeTetrahedraDisplacement/fidelity-packet-record.json",
+      "source_sha256": "367aca3a9afb7ef83e95ff020fdb53f65f7b05bd79248c4494e3f9425ca8c1a9",
+      "source_lines": 54,
+      "reader_sha256": "26bdcce3daa9b33e5fbc29e886b3f1d725f578cadf3c2f6929711b669bc690dc",
+      "reader_lines": 49,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "LatticeTetrahedraDisplacement/fidelity.json",
+      "source_sha256": "b9f680bd3d29f0c0b6b0f91ce4d85429bd85355beb1d7884496208307523e9ab",
+      "source_lines": 228,
+      "reader_sha256": "829ef4851ff2268460b06478497439e6e9e2fe3ce498a2ea525f796cf0e6b904",
+      "reader_lines": 200,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "LatticeTetrahedraDisplacement/receipt.json",
+      "source_sha256": "5f92834ffee3434a3efbdcfe969aa5a07032cb6130999156a288d293a7ac1c84",
+      "source_lines": 1654,
+      "reader_sha256": "da9c560a2c4108172bd87640af7d9ad6ef20d59fc8a4ee887484ca727429005a",
+      "reader_lines": 1402,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "1c59c6bcdc63972243e4cc800eacef7adddeea21d68dd49df5bc8a2562b985c0",
+      "source_lines": 72,
+      "reader_sha256": "0a924350fbb1ef7b3529d97aa22fe6d0a201ef26472276283a789b3a8ec13a8a",
+      "reader_lines": 74,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

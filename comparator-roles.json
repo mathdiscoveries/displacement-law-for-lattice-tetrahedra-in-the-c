@@ -1,0 +1,23 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "main theorem part of the lattice-tetrahedron displacement law",
+    "aux": "self-contained structural lemma used to prove the main theorem parts, compared for completeness"
+  },
+  "roles": {
+    "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": "aux",
+    "LatticeTetrahedraDisplacement.hadamard_reduction": "aux",
+    "LatticeTetrahedraDisplacement.smoothing_product_bound": "aux",
+    "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": "aux",
+    "LatticeTetrahedraDisplacement.egervary_cover_3x3": "aux",
+    "LatticeTetrahedraDisplacement.assignWeight_det_bound": "aux",
+    "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": "aux",
+    "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": "core",
+    "LatticeTetrahedraDisplacement.lower_regime_bound": "core",
+    "LatticeTetrahedraDisplacement.upper_regime_bound": "core",
+    "LatticeTetrahedraDisplacement.lower_regime_attained": "core",
+    "LatticeTetrahedraDisplacement.upper_regime_attained": "core",
+    "LatticeTetrahedraDisplacement.boundary_formulas_agree": "core"
+  }
+}

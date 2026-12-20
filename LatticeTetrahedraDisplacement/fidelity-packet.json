@@ -1,0 +1,171 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.InCubeGrid",
+      "type": "ℤ → (Fin 4 → Fin 3 → ℤ) → Prop",
+      "value": "fun (n : ℤ) (P : Fin 4 → Fin 3 → ℤ) => ∀ (i : Fin 4) (k : Fin 3), 0 ≤ P i k ∧ P i k ≤ n"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows",
+      "type": "ℤ → Matrix (Fin 3) (Fin 3) ℤ → Prop",
+      "value": "fun (n : ℤ) (V : Matrix (Fin 3) (Fin 3) ℤ) => ∀ (k p q : Fin 3), p ≠ q → |V k p| + |V k q| ≤ 2 * n"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.IsBalancedSplit",
+      "type": "ℤ → ℤ → ℤ → ℤ → Prop",
+      "value": "fun (m a b c : ℤ) => 0 ≤ a ∧ a + b + c = m ∧ a ≤ b ∧ b ≤ c ∧ c ≤ a + 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "LatticeTetrahedraDisplacement.assignWeight.eq_1",
+          "statement": "∀ (V : Matrix (Fin 3) (Fin 3) ℤ), LatticeTetrahedraDisplacement.assignWeight V = Finset.univ.sup' LatticeTetrahedraDisplacement.assignWeight._proof_1 (LatticeTetrahedraDisplacement.permWeight V)"
+        }
+      ],
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.assignWeight",
+      "type": "Matrix (Fin 3) (Fin 3) ℤ → ℤ",
+      "value": "fun (V : Matrix (Fin 3) (Fin 3) ℤ) =>\n  Finset.univ.sup' LatticeTetrahedraDisplacement.assignWeight._proof_1 (LatticeTetrahedraDisplacement.permWeight V)"
+    },
+    {
+      "equations": [
+        {
+          "name": "LatticeTetrahedraDisplacement.augMatrix.eq_1",
+          "statement": "∀ (P : Fin 4 → Fin 3 → ℤ) (i j : Fin 4),\n  LatticeTetrahedraDisplacement.augMatrix P i j =\n    match (↑j : ℕ) with\n    | 0 => 1\n    | 1 => P i 0\n    | 2 => P i 1\n    | x => P i 2"
+        }
+      ],
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.augMatrix",
+      "type": "(Fin 4 → Fin 3 → ℤ) → Matrix (Fin 4) (Fin 4) ℤ",
+      "value": "fun (P : Fin 4 → Fin 3 → ℤ) (i j : Fin 4) =>\n  match ↑j with\n  | 0 => 1\n  | 1 => P i 0\n  | 2 => P i 1\n  | x => P i 2",
+      "value_typed": "fun (P : Fin 4 → Fin 3 → ℤ) (i j : Fin 4) =>\n  match (↑j : ℕ) with\n  | 0 => 1\n  | 1 => P i 0\n  | 2 => P i 1\n  | x => P i 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "LatticeTetrahedraDisplacement.displacement.eq_1",
+          "statement": "∀ (n : ℤ) (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.displacement n P = Finset.univ.inf' LatticeTetrahedraDisplacement.displacement._proof_1 fun (p : Bool × Equiv.Perm (Fin 4)) => LatticeTetrahedraDisplacement.transportCost n P p.1 p.2"
+        }
+      ],
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.displacement",
+      "type": "ℤ → (Fin 4 → Fin 3 → ℤ) → ℤ",
+      "value": "fun (n : ℤ) (P : Fin 4 → Fin 3 → ℤ) =>\n  Finset.univ.inf' LatticeTetrahedraDisplacement.displacement._proof_1 fun (p : Bool × Equiv.Perm (Fin 4)) =>\n    LatticeTetrahedraDisplacement.transportCost n P p.1 p.2"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.hadamardMatrix",
+      "type": "(Fin 4 → Fin 3 → ℤ) → Matrix (Fin 3) (Fin 3) ℤ",
+      "value": "fun (P : Fin 4 → Fin 3 → ℤ) (k p : Fin 3) => ∑ i : Fin 4, P i k * LatticeTetrahedraDisplacement.hadamardSign p i"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.hadamardSign",
+      "type": "Fin 3 → Fin 4 → ℤ",
+      "value": "fun (p : Fin 3) (i : Fin 4) =>\n  match ↑p, ↑i with\n  | 0, 0 => 1\n  | 0, 1 => 1\n  | 0, x => -1\n  | 1, 0 => 1\n  | 1, 2 => 1\n  | 1, x => -1\n  | x, 0 => 1\n  | x, 3 => 1\n  | x, x_1 => -1",
+      "value_typed": "fun (p : Fin 3) (i : Fin 4) =>\n  match (↑p : ℕ), (↑i : ℕ) with\n  | 0, 0 => 1\n  | 0, 1 => 1\n  | 0, x => -1\n  | 1, 0 => 1\n  | 1, 2 => 1\n  | 1, x => -1\n  | x, 0 => 1\n  | x, 3 => 1\n  | x, x_1 => -1"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.permWeight",
+      "type": "Matrix (Fin 3) (Fin 3) ℤ → Equiv.Perm (Fin 3) → ℤ",
+      "value": "fun (V : Matrix (Fin 3) (Fin 3) ℤ) (σ : Equiv.Perm (Fin 3)) => ∑ k : Fin 3, |V k (σ k)|",
+      "value_typed": "fun (V : Matrix (Fin 3) (Fin 3) ℤ) (σ : Equiv.Perm (Fin 3)) => ∑ k : Fin 3, |V k ((σ : Fin 3 → Fin 3) k)|"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.regularTet",
+      "type": "ℤ → Bool → Fin 4 → Fin 3 → ℤ",
+      "value": "fun (n : ℤ) (e : Bool) (i : Fin 4) (k : Fin 3) =>\n  match e, ↑i, ↑k with\n  | false, 0, x => 0\n  | false, 1, 0 => n\n  | false, 1, 1 => n\n  | false, 1, x => 0\n  | false, 2, 0 => n\n  | false, 2, 1 => 0\n  | false, 2, x => n\n  | false, x, 0 => 0\n  | false, x, 1 => n\n  | false, x, x_1 => n\n  | true, 0, x => n\n  | true, 1, 0 => 0\n  | true, 1, 1 => 0\n  | true, 1, x => n\n  | true, 2, 0 => 0\n  | true, 2, 1 => n\n  | true, 2, x => 0\n  | true, x, 0 => n\n  | true, x, 1 => 0\n  | true, x, x_1 => 0",
+      "value_typed": "fun (n : ℤ) (e : Bool) (i : Fin 4) (k : Fin 3) =>\n  match e, (↑i : ℕ), (↑k : ℕ) with\n  | false, 0, x => 0\n  | false, 1, 0 => n\n  | false, 1, 1 => n\n  | false, 1, x => 0\n  | false, 2, 0 => n\n  | false, 2, 1 => 0\n  | false, 2, x => n\n  | false, x, 0 => 0\n  | false, x, 1 => n\n  | false, x, x_1 => n\n  | true, 0, x => n\n  | true, 1, 0 => 0\n  | true, 1, 1 => 0\n  | true, 1, x => n\n  | true, 2, 0 => 0\n  | true, 2, 1 => n\n  | true, 2, x => 0\n  | true, x, 0 => n\n  | true, x, 1 => 0\n  | true, x, x_1 => 0"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.sixVolume",
+      "type": "(Fin 4 → Fin 3 → ℤ) → ℤ",
+      "value": "fun (P : Fin 4 → Fin 3 → ℤ) => |(LatticeTetrahedraDisplacement.augMatrix P).det|"
+    },
+    {
+      "kind": "def",
+      "name": "LatticeTetrahedraDisplacement.transportCost",
+      "type": "ℤ → (Fin 4 → Fin 3 → ℤ) → Bool → Equiv.Perm (Fin 4) → ℤ",
+      "value": "fun (n : ℤ) (P : Fin 4 → Fin 3 → ℤ) (e : Bool) (f : Equiv.Perm (Fin 4)) =>\n  ∑ i : Fin 4, ∑ k : Fin 3, |P i k - LatticeTetrahedraDisplacement.regularTet n e (f i) k|",
+      "value_typed": "fun (n : ℤ) (P : Fin 4 → Fin 3 → ℤ) (e : Bool) (f : Equiv.Perm (Fin 4)) =>\n  ∑ i : Fin 4, ∑ k : Fin 3, |P i k - LatticeTetrahedraDisplacement.regularTet n e ((f : Fin 4 → Fin 4) i) k|"
+    }
+  ],
+  "footguns": [],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LatticeTetrahedraDisplacement.assignWeight_det_bound",
+      "statement": "∀ (V : Matrix (Fin 3) (Fin 3) ℤ) {p q r : ℤ}, LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.assignWeight V) p q r → |V.det| ≤ 4 * (p * q * r)",
+      "statement_sha256": "0e3bd20fd0c9255e59bac75abf4a4b2257a4f7ed36ce674d7c874afc39c037e4"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.balancedSplit_exists_unique",
+      "statement": "∀ (m : ℤ), 0 ≤ m → ∃ (a : ℤ) (b : ℤ) (c : ℤ), LatticeTetrahedraDisplacement.IsBalancedSplit m a b c ∧ ∀ (a' b' c' : ℤ), LatticeTetrahedraDisplacement.IsBalancedSplit m a' b' c' → a' = a ∧ b' = b ∧ c' = c",
+      "statement_sha256": "5051107d4fc644a86dbe3312d995adc70d795589eafb7f3e8f264b00658b0305"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.boundary_formulas_agree",
+      "statement": "∀ {n a₁ b₁ c₁ a₂ b₂ c₂ : ℤ}, 1 ≤ n → LatticeTetrahedraDisplacement.IsBalancedSplit (3 * n) a₁ b₁ c₁ → LatticeTetrahedraDisplacement.IsBalancedSplit 0 a₂ b₂ c₂ → n ^ 3 + (n - a₁) * (n - b₁) * (n - c₁) = n ^ 3 ∧ (n - a₂) * (n - b₂) * (n - c₂) = n ^ 3",
+      "statement_sha256": "c7d678a8cf7d651c0948538b892f57b0877784acc1e5674a9b0ad12f34ba8e17"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound",
+      "statement": "∀ {n : ℤ} (V : Matrix (Fin 3) (Fin 3) ℤ) (e : Fin 3 → ℤ), (∀ (k : Fin 3), 0 ≤ e k) → (∀ (k : Fin 3), e k ≤ n) → (∀ (k : Fin 3), |V k k| = 2 * n - e k) → (∀ (k p : Fin 3), k ≠ p → |V k p| ≤ e k) → |V.det| ≤ 4 * n ^ 3 + 4 * (n - e 0) * (n - e 1) * (n - e 2)",
+      "statement_sha256": "17dd7a4022f98be578bc17e79c01bc40d38bfb40610c7ce6b76fb07a1a25db2e"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.egervary_cover_3x3",
+      "statement": "∀ (A : Matrix (Fin 3) (Fin 3) ℤ), (∀ (k p : Fin 3), 0 ≤ A k p) → ∃ (α : Fin 3 → ℤ) (β : Fin 3 → ℤ), (∀ (k : Fin 3), 0 ≤ α k) ∧ (∀ (p : Fin 3), 0 ≤ β p) ∧ (∀ (k p : Fin 3), A k p ≤ α k + β p) ∧ ∑ k : Fin 3, α k + ∑ p : Fin 3, β p = LatticeTetrahedraDisplacement.assignWeight A",
+      "statement_sha256": "29f910e64c7c309b838e1e3e66fec92d87c4e23ef3be077af06b34ab46ceeaf9"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.hadamard_reduction",
+      "statement": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → 4 * LatticeTetrahedraDisplacement.sixVolume P = |(LatticeTetrahedraDisplacement.hadamardMatrix P).det| ∧ LatticeTetrahedraDisplacement.displacement n P = 6 * n - LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.hadamardMatrix P) ∧ LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n (LatticeTetrahedraDisplacement.hadamardMatrix P)",
+      "statement_sha256": "6863f7aa1e731e2b24bc222de9bd9de933c17ac800a956cd1ce7c76fd4e9974f"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.lower_regime_attained",
+      "statement": "∀ {n s a b c : ℤ}, 1 ≤ n → 0 ≤ s → s ≤ 3 * n → LatticeTetrahedraDisplacement.IsBalancedSplit s a b c → ∃ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P ∧ Function.Injective P ∧ LatticeTetrahedraDisplacement.displacement n P = s ∧ LatticeTetrahedraDisplacement.sixVolume P = n ^ 3 + (n - a) * (n - b) * (n - c)",
+      "statement_sha256": "13887b57483292c63d7ca0112562eda159219c9c9574175f66f6101cb3e563a0"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.lower_regime_bound",
+      "statement": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → ∀ {a b c : ℤ}, LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P) a b c → LatticeTetrahedraDisplacement.displacement n P ≤ 3 * n → LatticeTetrahedraDisplacement.sixVolume P ≤ n ^ 3 + (n - a) * (n - b) * (n - c)",
+      "statement_sha256": "7e5a4f4718f073a2e7dc9eada123c9e8a08fe815c430aea87ddf7b4080e63bca"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.nondegenerate_displacement_le",
+      "statement": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → 0 < LatticeTetrahedraDisplacement.sixVolume P → LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3",
+      "statement_sha256": "3d3854c7fa1a5f94752d66482906e11ad07c7d75d5a0f08520ca6d76fa15b0c3"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound",
+      "statement": "∀ {n : ℤ}, 1 ≤ n → ∀ (V : Matrix (Fin 3) (Fin 3) ℤ), LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V → (¬∃ (σ : Equiv.Perm (Fin 3)), ∀ (k : Fin 3), n ≤ |V k (σ k)|) → |V.det| ≤ 4 * n ^ 3",
+      "statement_sha256": "a30fd678024222f29008d501da1b286e9d46130400b15228dacc68dd5c6d2e98",
+      "statement_typed": "∀ {n : ℤ}, 1 ≤ n → ∀ (V : Matrix (Fin 3) (Fin 3) ℤ), LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V → (¬∃ (σ : Equiv.Perm (Fin 3)), ∀ (k : Fin 3), n ≤ |V k ((σ : Fin 3 → Fin 3) k)|) → |V.det| ≤ 4 * n ^ 3"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.smoothing_product_bound",
+      "statement": "∀ {f₀ f₁ f₂ w p q r : ℤ}, 0 ≤ f₀ → 0 ≤ f₁ → 0 ≤ f₂ → f₀ + f₁ + f₂ = w → LatticeTetrahedraDisplacement.IsBalancedSplit w p q r → f₀ * f₁ * f₂ ≤ p * q * r",
+      "statement_sha256": "6dc765dd85e5fd6ba483b0fe8cc2e85bd3e551b814538bc1f041ad4c9c006702"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.upper_regime_attained",
+      "statement": "∀ {n s a b c : ℤ}, 1 ≤ n → 3 * n ≤ s → s ≤ 6 * n - 3 → LatticeTetrahedraDisplacement.IsBalancedSplit (s - 3 * n) a b c → ∃ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P ∧ Function.Injective P ∧ LatticeTetrahedraDisplacement.displacement n P = s ∧ LatticeTetrahedraDisplacement.sixVolume P = (n - a) * (n - b) * (n - c)",
+      "statement_sha256": "e6277aa1f235315d6394357502354017c0416c3aecae272f1b9338aed6e3442a"
+    },
+    {
+      "name": "LatticeTetrahedraDisplacement.upper_regime_bound",
+      "statement": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → ∀ {a b c : ℤ}, LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P - 3 * n) a b c → 3 * n ≤ LatticeTetrahedraDisplacement.displacement n P → LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3 → LatticeTetrahedraDisplacement.sixVolume P ≤ (n - a) * (n - b) * (n - c)",
+      "statement_sha256": "c6dcd452cff8917a1c43c36f7ffaf738458eb74285a76d27bedfed4ec5c83ccc"
+    }
+  ]
+}

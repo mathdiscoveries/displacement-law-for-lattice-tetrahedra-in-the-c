@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "target": "LatticeTetrahedraDisplacement",
+  "spec_module": "Challenge",
+  "sources_sha256": "f5b4d6cdad1743c550a8541e072a95696c9860035666ac0625fa9bb6f3c5d883",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": "For integer n ≥ 1 and ordered quadruples in {0,…,n}³, displacement minimizes total taxicab distance over both specified corner tetrahedra and all bijections. Positive absolute augmented determinant D forces s ≤ 6n−3. The sharp maxima of D, six times volume, are n³+(n−a)(n−b)(n−c) for 0 ≤ s ≤ 3n with the balanced split of s, and (n−a)(n−b)(n−c) for 3n ≤ s ≤ 6n−3 with the balanced split of s−3n. Both allow repeated points in the bounds and require four distinct points for attainment. Seven integer lemmas support the six main claims. There are zero external hypotheses. No human mathematician has yet refereed the proof.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "Every integer `m >= 0` has a unique balanced 3-part integer split `(a, b, c)` satisfying `0 <= a`, `a + b + c = m`, and `a <= b <= c <= a + 1`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.balancedSplit_exists_unique",
+      "lean_statement_sha256": "5051107d4fc644a86dbe3312d995adc70d795589eafb7f3e8f264b00658b0305",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_balancedSplit_exists_unique"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every `n >= 1` and `P` in `{0, ..., n}^3`, the 3x3 integer matrix `V = hadamardMatrix P` satisfies `4 * D(P) = |det V|`, `s(P) = 6n - w(V)`, and every row `v` of `V` lies in the rhombic dodecahedron `RD_n` (`|v_p| + |v_q| <= 2n` for all `p != q`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.hadamard_reduction",
+      "lean_statement_sha256": "6863f7aa1e731e2b24bc222de9bd9de933c17ac800a956cd1ce7c76fd4e9974f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_hadamard_reduction"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For all nonnegative integers `f_0, f_1, f_2` summing to `w` and the balanced split `(p, q, r)` of `w`, `f_0 * f_1 * f_2 <= p * q * r`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.smoothing_product_bound",
+      "lean_statement_sha256": "6dc765dd85e5fd6ba483b0fe8cc2e85bd3e551b814538bc1f041ad4c9c006702",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_smoothing_product_bound"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every 3x3 integer matrix `V` and integers `0 <= e_k <= n` with `|V[k][k]| = 2n - e_k` and `|V[k][p]| <= e_k` for `p != k`, `|det V| <= 4 n^3 + 4 (n - e_0)(n - e_1)(n - e_2)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound",
+      "lean_statement_sha256": "17dd7a4022f98be578bc17e79c01bc40d38bfb40610c7ce6b76fb07a1a25db2e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_dominant_diagonal_det_bound"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Every entrywise-nonnegative 3x3 integer matrix `A` admits nonnegative integer row and column potentials `alpha, beta` satisfying `A[k][p] <= alpha_k + beta_p` for all `k, p` and `sum alpha + sum beta = w(A)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.egervary_cover_3x3",
+      "lean_statement_sha256": "29f910e64c7c309b838e1e3e66fec92d87c4e23ef3be077af06b34ab46ceeaf9",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_egervary_cover_3x3"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every 3x3 integer matrix `V` and the balanced split `(p, q, r)` of `w(V)`, `|det V| <= 4 * p * q * r`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.assignWeight_det_bound",
+      "lean_statement_sha256": "0e3bd20fd0c9255e59bac75abf4a4b2257a4f7ed36ce674d7c874afc39c037e4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_assignWeight_det_bound"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For every `n >= 1` and 3x3 integer matrix `V` whose rows lie in `RD_n`, if no permutation `sigma` in `S_3` has `|V[k][sigma(k)]| >= n` for all `k`, then `|det V| <= 4 n^3`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound",
+      "lean_statement_sha256": "a30fd678024222f29008d501da1b286e9d46130400b15228dacc68dd5c6d2e98",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_rhombic_dodecahedron_no_matching_det_bound"
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For every `n >= 1` and four points `P` in `{0, ..., n}^3`, if `D(P) > 0` then `s(P) <= 6n - 3` (no non-degenerate lattice tetrahedron has `s > 6n - 3`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "LatticeTetrahedraDisplacement.nondegenerate_displacement_le",
+      "lean_statement_sha256": "3d3854c7fa1a5f94752d66482906e11ad07c7d75d5a0f08520ca6d76fa15b0c3",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_nondegenerate_displacement_le"
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "For every `n >= 1` and four points `P` in `{0, ..., n}^3` with `s = s(P) <= 3n` and balanced split `(a, b, c)` of `s`, `D(P) <= n^3 + (n - a)(n - b)(n - c)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "LatticeTetrahedraDisplacement.lower_regime_bound",
+      "lean_statement_sha256": "7e5a4f4718f073a2e7dc9eada123c9e8a08fe815c430aea87ddf7b4080e63bca",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_bound"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "For every `n >= 1` and four points `P` in `{0, ..., n}^3` with `3n <= s = s(P) <= 6n - 3` and balanced split `(a, b, c)` of `s - 3n`, `D(P) <= (n - a)(n - b)(n - c)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "LatticeTetrahedraDisplacement.upper_regime_bound",
+      "lean_statement_sha256": "c6dcd452cff8917a1c43c36f7ffaf738458eb74285a76d27bedfed4ec5c83ccc",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_bound"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "For every `n >= 1`, every integer `s` with `0 <= s <= 3n`, and the balanced split `(a, b, c)` of `s`, there exist four distinct points `P` in `{0, ..., n}^3` attaining `s(P) = s` and `D(P) = n^3 + (n - a)(n - b)(n - c)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "LatticeTetrahedraDisplacement.lower_regime_attained",
+      "lean_statement_sha256": "13887b57483292c63d7ca0112562eda159219c9c9574175f66f6101cb3e563a0",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_attained"
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "For every `n >= 1`, every integer `s` with `3n <= s <= 6n - 3`, and the balanced split `(a, b, c)` of `s - 3n`, there exist four distinct points `P` in `{0, ..., n}^3` attaining `s(P) = s` and `D(P) = (n - a)(n - b)(n - c)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "LatticeTetrahedraDisplacement.upper_regime_attained",
+      "lean_statement_sha256": "e6277aa1f235315d6394357502354017c0416c3aecae272f1b9338aed6e3442a",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_attained"
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "For every `n >= 1`, at `s = 3n` (where the balanced split of `3n` is `(n, n, n)` and the balanced split of `0` is `(0, 0, 0)`), both regime formulas equal `n^3`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "LatticeTetrahedraDisplacement.boundary_formulas_agree",
+      "lean_statement_sha256": "c7d678a8cf7d651c0948538b892f57b0877784acc1e5674a9b0ad12f34ba8e17",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LatticeTetrahedraDisplacement.Sanity.nonvac_boundary_formulas_agree"
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "footgun_signoffs": [
+    {
+      "declaration": "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Both n and each e k have type ℤ. Thus 2n − e k and the three n − e k factors use signed integer subtraction. From 0 ≤ e k ≤ n one gets 2n − e k ≥ n and n − e k ≥ 0, even when n = 0."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.hadamard_reduction",
+      "kind": "nat_truncating_sub",
+      "justification": "The finite maximum assignWeight and n are integers, so 6n − w(V) is exact in ℤ. In a grid each Hadamard entry is the difference of two sums in [0,2n]. Every assignment therefore weighs at most 6n. The equality needs no truncation."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.lower_regime_attained",
+      "kind": "nat_truncating_sub",
+      "justification": "The quantified n,s,a,b,c are in ℤ and the determinant equality uses integer factors n − a, n − b, n − c. If c ≥ n+1, balance forces a,b ≥ n and s ≥ 3n+1. Hence the factors are nonnegative, all zero at s = 3n."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.lower_regime_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "displacement is an integer minimum and IsBalancedSplit takes integer parts. All three complements use subtraction in ℤ. Their least value n − c is nonnegative since c is the ceiling of s(P)/3 and s(P) ≤ 3n. The exponent in n³ does not change the base type."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.nondegenerate_displacement_le",
+      "kind": "nat_truncating_sub",
+      "justification": "n and displacement are in ℤ. The numeral 3 in 6n − 3 has the same integer type as 6n. The difference is exact and at least 3 for n ≥ 1, including the unit cube."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.transportCost",
+      "kind": "nat_truncating_sub",
+      "justification": "P i k and regularTet n e (f i) k both return ℤ. Their difference is taken in ℤ before absolute value. In particular 0 − n gives −n for positive n and contributes n to the sum. Fin indices do not coerce the coordinates to natural numbers."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.upper_regime_attained",
+      "kind": "nat_truncating_sub",
+      "justification": "The prescribed s and n and the three parts are in ℤ. The limits give 0 ≤ s − 3n ≤ (6n − 3) − 3n = 3(n−1). Balance gives c ≤ n−1, so each integer complement in the attained product is at least one. No subtraction saturates at zero."
+    },
+    {
+      "declaration": "LatticeTetrahedraDisplacement.upper_regime_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "displacement n P returns ℤ and 3n, 6n − 3 and all split parts are integers. The signed difference s(P) − 3n lies in [0,3(n−1)] by the two bounds. Hence the largest part is at most n−1 and n − a, n − b, n − c are exact positive integers, even at the ceiling."
+    }
+  ],
+  "shipped_source_files": 9
+}

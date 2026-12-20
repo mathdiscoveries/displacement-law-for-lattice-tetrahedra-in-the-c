@@ -1,0 +1,1402 @@
+{
+  "status": "PASS",
+  "verify_file": "LatticeTetrahedraDisplacement/Verify.lean",
+  "print_axioms_statements": 26,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 151,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound",
+      "snippet": "(hdiag : ∀ k : Fin 3, |V k k| = 2 * n - e k)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 134,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.hadamard_reduction",
+      "snippet": "displacement n P = 6 * n - assignWeight (hadamardMatrix P) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 220,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.lower_regime_attained",
+      "snippet": "sixVolume P = n ^ 3 + (n - a) * (n - b) * (n - c)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 198,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.lower_regime_bound",
+      "snippet": "sixVolume P ≤ n ^ 3 + (n - a) * (n - b) * (n - c)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 189,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.nondegenerate_displacement_le",
+      "snippet": "displacement n P ≤ 6 * n - 3",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 64,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.transportCost",
+      "snippet": "∑ i : Fin 4, ∑ k : Fin 3, |P i k - regularTet n e (f i) k|",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 227,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.upper_regime_attained",
+      "snippet": "(hs_lo : 3 * n ≤ s) (hs_hi : s ≤ 6 * n - 3) (hsplit : IsBalancedSplit (s - 3 * n) a b c) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 206,
+      "kind": "nat_truncating_sub",
+      "declaration": "LatticeTetrahedraDisplacement.upper_regime_bound",
+      "snippet": "{a b c : ℤ} (hsplit : IsBalancedSplit (displacement n P - 3 * n) a b c)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 13,
+    "exact_lean_claims": 13,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 13,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "LatticeTetrahedraDisplacement",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "LatticeTetrahedraDisplacement/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "f5b4d6cdad1743c550a8541e072a95696c9860035666ac0625fa9bb6f3c5d883",
+  "per_file_sha256": {
+    "LatticeTetrahedraDisplacement.lean": "64b95451595463c98afb6b6db3b3e5342bb56d704c0c153809ae8330cc24d6fa",
+    "LatticeTetrahedraDisplacement/Defs.lean": "2ed9fe370fc6973e45ad33a4c84471f1b593af85801d32a780a696354f6f55cf",
+    "LatticeTetrahedraDisplacement/DominantAndRD.lean": "732ebe6b994833fc331ae88b59a74f9c63d68e14074854c8ab5677cfa8cdf6a0",
+    "LatticeTetrahedraDisplacement/Hadamard.lean": "eef22fbccf8b59cfa115dfdd21e21c3b02e892407d63e0367c94095f04718e47",
+    "LatticeTetrahedraDisplacement/HallAndEgervary.lean": "4b3c19fc6f79d40eeb7c5f69827215ab57a087e8fdf2aed62587d4127f946e4e",
+    "LatticeTetrahedraDisplacement/Sanity.lean": "999158e1f3e24dae08fb20fc047f9f9be4b98e653c5ccf865cf4fed4b752b682",
+    "LatticeTetrahedraDisplacement/Smoothing.lean": "f343d085e866a1d5b980488980a1f5c7ba4d447cf9983c1066f417ca14f40709",
+    "LatticeTetrahedraDisplacement/Verify.lean": "fed1d83bd7be355c0f5d46229cbb80f889b1781257cfc2bbc4953a3fe452e425",
+    "LatticeTetrahedraDisplacement/Witnesses.lean": "aaed366a30ddc7b4dbd5c68a2688c97883e16ec3780d7556d9899861f014108f"
+  },
+  "inputs_sha256": {
+    "LatticeTetrahedraDisplacement/Verify.lean": "fed1d83bd7be355c0f5d46229cbb80f889b1781257cfc2bbc4953a3fe452e425",
+    "LatticeTetrahedraDisplacement.lean": "64b95451595463c98afb6b6db3b3e5342bb56d704c0c153809ae8330cc24d6fa",
+    "LatticeTetrahedraDisplacement/Defs.lean": "2ed9fe370fc6973e45ad33a4c84471f1b593af85801d32a780a696354f6f55cf",
+    "LatticeTetrahedraDisplacement/DominantAndRD.lean": "732ebe6b994833fc331ae88b59a74f9c63d68e14074854c8ab5677cfa8cdf6a0",
+    "LatticeTetrahedraDisplacement/Hadamard.lean": "eef22fbccf8b59cfa115dfdd21e21c3b02e892407d63e0367c94095f04718e47",
+    "LatticeTetrahedraDisplacement/HallAndEgervary.lean": "4b3c19fc6f79d40eeb7c5f69827215ab57a087e8fdf2aed62587d4127f946e4e",
+    "LatticeTetrahedraDisplacement/Smoothing.lean": "f343d085e866a1d5b980488980a1f5c7ba4d447cf9983c1066f417ca14f40709",
+    "LatticeTetrahedraDisplacement/Witnesses.lean": "aaed366a30ddc7b4dbd5c68a2688c97883e16ec3780d7556d9899861f014108f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f9946f9840843697fc6c22bde7b6eff588ca130cad0b646da7d7cf6d4d55bd0b"
+  },
+  "per_file_code_signatures": {
+    "LatticeTetrahedraDisplacement.lean": {
+      "code_sha256": "4a9a4c29ba7397698e1dd6d872d56e0651cc8fe97a0ea695b80c0c7252c118ae",
+      "code_lines": 7,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/Defs.lean": {
+      "code_sha256": "9fda7566d925d3aa3a796926bd32fbde912bea631e46a526848ed638501c0427",
+      "code_lines": 71,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/DominantAndRD.lean": {
+      "code_sha256": "da0e09d6bd5198ceb5e086f3711bb69452d7c78b7ffd78d27c18f07884cc5272",
+      "code_lines": 641,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "mod_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "mod_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/Hadamard.lean": {
+      "code_sha256": "cd24777fec94f00e9218860ee41fe906dee8433809d94c0cc8164499e960a83a",
+      "code_lines": 412,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "mod_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "mod_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/HallAndEgervary.lean": {
+      "code_sha256": "ffeb435ac32f19673d5997aad616646c6c8bf9d86eb751038c0b0dee73a0f70a",
+      "code_lines": 634,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "mod_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "mod_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "mod_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "mod_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/Sanity.lean": {
+      "code_sha256": "bfd54985569d4460878a1f4f598c2c30da0100ba173289fa32a5b4f7e1aeb002",
+      "code_lines": 201,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/Smoothing.lean": {
+      "code_sha256": "6986387920ba1e02f34c0d19471d72498afb92fb70cdd56cd1571d8d3e8efbfd",
+      "code_lines": 122,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/Verify.lean": {
+      "code_sha256": "5080552a2327d3e5b5d0eb5ff11aec4374eee68a485188a31a836c392ad195fb",
+      "code_lines": 54,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LatticeTetrahedraDisplacement/Witnesses.lean": {
+      "code_sha256": "cb54401d057e06b90039300008881cb5d3dd09f27b169409bcc84160a924d68e",
+      "code_lines": 212,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f9946f9840843697fc6c22bde7b6eff588ca130cad0b646da7d7cf6d4d55bd0b",
+    "lakefile.toml": "33f010c803184872098d42472481d352c9d8fdd50158e01388692b9ff9a927d4"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "LatticeTetrahedraDisplacement.Sanity.hadamardSign_neg",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_bound",
+      "LatticeTetrahedraDisplacement.Sanity.regularTet_neg",
+      "LatticeTetrahedraDisplacement.Sanity.inCubeGrid_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_boundary_formulas_agree",
+      "LatticeTetrahedraDisplacement.Sanity.hadamardSign_pos",
+      "LatticeTetrahedraDisplacement.Sanity.assignWeight_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_smoothing_product_bound",
+      "LatticeTetrahedraDisplacement.Sanity.transportCost_neg",
+      "LatticeTetrahedraDisplacement.Sanity.augMatrix_neg",
+      "LatticeTetrahedraDisplacement.Sanity.isBalancedSplit_neg",
+      "LatticeTetrahedraDisplacement.Sanity.inRhombicDodecahedronRows_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_balancedSplit_exists_unique",
+      "LatticeTetrahedraDisplacement.Sanity.isBalancedSplit_pos",
+      "LatticeTetrahedraDisplacement.Sanity.hadamardMatrix_neg",
+      "LatticeTetrahedraDisplacement.Sanity.hadamardMatrix_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_dominant_diagonal_det_bound",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_assignWeight_det_bound",
+      "LatticeTetrahedraDisplacement.Sanity.permWeight_neg",
+      "LatticeTetrahedraDisplacement.Sanity.displacement_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_egervary_cover_3x3",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_rhombic_dodecahedron_no_matching_det_bound",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_nondegenerate_displacement_le",
+      "LatticeTetrahedraDisplacement.Sanity.inCubeGrid_neg",
+      "LatticeTetrahedraDisplacement.Sanity.inRhombicDodecahedronRows_neg",
+      "LatticeTetrahedraDisplacement.Sanity.displacement_neg",
+      "LatticeTetrahedraDisplacement.Sanity.sixVolume_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_bound",
+      "LatticeTetrahedraDisplacement.Sanity.assignWeight_neg",
+      "LatticeTetrahedraDisplacement.Sanity.permWeight_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_attained",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_hadamard_reduction",
+      "LatticeTetrahedraDisplacement.Sanity.regularTet_pos",
+      "LatticeTetrahedraDisplacement.Sanity.augMatrix_pos",
+      "LatticeTetrahedraDisplacement.Sanity.sixVolume_neg",
+      "LatticeTetrahedraDisplacement.Sanity.transportCost_pos",
+      "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_attained"
+    ],
+    "nonvacuous_witnesses": 13,
+    "positive_tests": 12,
+    "negative_tests": 12,
+    "errors": []
+  },
+  "declarations_verified": 26,
+  "axioms_stdout_sha256": "c14e0d72ca50159c5ad2d4138164606af0903ae8038fc9c3bbdd1c784d13e57c",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "LatticeTetrahedraDisplacement.lowerWitness": "Int → Int → Int → Int → Fin 4 → Fin 3 → Int",
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": "∀ (m : Int),   Int.instLEInt.le 0 m →     Exists fun a =>       Exists fun b =>         Exists fun c =>           And (LatticeTetrahedraDisplacement.IsBalancedSplit m a b c)             (∀ (a' b' c' : Int),               LatticeTetrahedraDisplacement.IsBalancedSplit m a' b' c' → And (Eq a' a) (And (Eq b' b) (Eq c' c)))",
+      "LatticeTetrahedraDisplacement.hadamard_reduction": "∀ {n : Int},   Int.instLEInt.le 1 n →     ∀ (P : Fin 4 → Fin 3 → Int),       LatticeTetrahedraDisplacement.InCubeGrid n P →         And           (Eq (instHMul.hMul 4 (LatticeTetrahedraDisplacement.sixVolume P))             (abs (LatticeTetrahedraDisplacement.hadamardMatrix P).det))           (And             (Eq (LatticeTetrahedraDisplacement.displacement n P)               (instHSub.hSub (instHMul.hMul 6 n)                 (LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.hadamardMatrix P))))             (LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n               (LatticeTetrahedraDisplacement.hadamardMatrix P)))",
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": "∀ {f₀ f₁ f₂ w p q r : Int},   Int.instLEInt.le 0 f₀ →     Int.instLEInt.le 0 f₁ →       Int.instLEInt.le 0 f₂ →         Eq (instHAdd.hAdd (instHAdd.hAdd f₀ f₁) f₂) w →           LatticeTetrahedraDisplacement.IsBalancedSplit w p q r →             Int.instLEInt.le (instHMul.hMul (instHMul.hMul f₀ f₁) f₂) (instHMul.hMul (instHMul.hMul p q) r)",
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": "∀ {n : Int} (V : Matrix (Fin 3) (Fin 3) Int) (e : Fin 3 → Int),   (∀ (k : Fin 3), Int.instLEInt.le 0 (e k)) →     (∀ (k : Fin 3), Int.instLEInt.le (e k) n) →       (∀ (k : Fin 3), Eq (abs (V k k)) (instHSub.hSub (instHMul.hMul 2 n) (e k))) →         (∀ (k p : Fin 3), Ne k p → Int.instLEInt.le (abs (V k p)) (e k)) →           Int.instLEInt.le (abs V.det)             (instHAdd.hAdd (instHMul.hMul 4 (instHPow.hPow n 3))               (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHSub.hSub n (e 0))) (instHSub.hSub n (e 1)))                 (instHSub.hSub n (e 2))))",
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": "∀ (A : Matrix (Fin 3) (Fin 3) Int),   (∀ (k p : Fin 3), Int.instLEInt.le 0 (A k p)) →     Exists fun α =>       Exists fun β =>         And (∀ (k : Fin 3), Int.instLEInt.le 0 (α k))           (And (∀ (p : Fin 3), Int.instLEInt.le 0 (β p))             (And (∀ (k p : Fin 3), Int.instLEInt.le (A k p) (instHAdd.hAdd (α k) (β p)))               (Eq (instHAdd.hAdd (Finset.univ.sum fun k => α k) (Finset.univ.sum fun p => β p))                 (LatticeTetrahedraDisplacement.assignWeight A))))",
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": "∀ (V : Matrix (Fin 3) (Fin 3) Int) {p q r : Int},   LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.assignWeight V) p q r →     Int.instLEInt.le (abs V.det) (instHMul.hMul 4 (instHMul.hMul (instHMul.hMul p q) r))",
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": "∀ {n : Int},   Int.instLEInt.le 1 n →     ∀ (V : Matrix (Fin 3) (Fin 3) Int),       LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V →         Not (Exists fun σ => ∀ (k : Fin 3), Int.instLEInt.le n (abs (V k (EquivLike.toFunLike.coe σ k)))) →           Int.instLEInt.le (abs V.det) (instHMul.hMul 4 (instHPow.hPow n 3))",
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": "∀ {n : Int},   Int.instLEInt.le 1 n →     ∀ (P : Fin 4 → Fin 3 → Int),       LatticeTetrahedraDisplacement.InCubeGrid n P →         Int.instLTInt.lt 0 (LatticeTetrahedraDisplacement.sixVolume P) →           Int.instLEInt.le (LatticeTetrahedraDisplacement.displacement n P) (instHSub.hSub (instHMul.hMul 6 n) 3)",
+      "LatticeTetrahedraDisplacement.lower_regime_bound": "∀ {n : Int},   Int.instLEInt.le 1 n →     ∀ (P : Fin 4 → Fin 3 → Int),       LatticeTetrahedraDisplacement.InCubeGrid n P →         ∀ {a b c : Int},           LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P) a b c →             Int.instLEInt.le (LatticeTetrahedraDisplacement.displacement n P) (instHMul.hMul 3 n) →               Int.instLEInt.le (LatticeTetrahedraDisplacement.sixVolume P)                 (instHAdd.hAdd (instHPow.hPow n 3)                   (instHMul.hMul (instHMul.hMul (instHSub.hSub n a) (instHSub.hSub n b)) (instHSub.hSub n c)))",
+      "LatticeTetrahedraDisplacement.upper_regime_bound": "∀ {n : Int},   Int.instLEInt.le 1 n →     ∀ (P : Fin 4 → Fin 3 → Int),       LatticeTetrahedraDisplacement.InCubeGrid n P →         ∀ {a b c : Int},           LatticeTetrahedraDisplacement.IsBalancedSplit               (instHSub.hSub (LatticeTetrahedraDisplacement.displacement n P) (instHMul.hMul 3 n)) a b c →             Int.instLEInt.le (instHMul.hMul 3 n) (LatticeTetrahedraDisplacement.displacement n P) →               Int.instLEInt.le (LatticeTetrahedraDisplacement.displacement n P) (instHSub.hSub (instHMul.hMul 6 n) 3) →                 Int.instLEInt.le (LatticeTetrahedraDisplacement.sixVolume P)                   (instHMul.hMul (instHMul.hMul (instHSub.hSub n a) (instHSub.hSub n b)) (instHSub.hSub n c))",
+      "LatticeTetrahedraDisplacement.lower_regime_attained": "∀ {n s a b c : Int},   Int.instLEInt.le 1 n →     Int.instLEInt.le 0 s →       Int.instLEInt.le s (instHMul.hMul 3 n) →         LatticeTetrahedraDisplacement.IsBalancedSplit s a b c →           Exists fun P =>             And (LatticeTetrahedraDisplacement.InCubeGrid n P)               (And (Function.Injective P)                 (And (Eq (LatticeTetrahedraDisplacement.displacement n P) s)                   (Eq (LatticeTetrahedraDisplacement.sixVolume P)                     (instHAdd.hAdd (instHPow.hPow n 3)                       (instHMul.hMul (instHMul.hMul (instHSub.hSub n a) (instHSub.hSub n b)) (instHSub.hSub n c))))))",
+      "LatticeTetrahedraDisplacement.upper_regime_attained": "∀ {n s a b c : Int},   Int.instLEInt.le 1 n →     Int.instLEInt.le (instHMul.hMul 3 n) s →       Int.instLEInt.le s (instHSub.hSub (instHMul.hMul 6 n) 3) →         LatticeTetrahedraDisplacement.IsBalancedSplit (instHSub.hSub s (instHMul.hMul 3 n)) a b c →           Exists fun P =>             And (LatticeTetrahedraDisplacement.InCubeGrid n P)               (And (Function.Injective P)                 (And (Eq (LatticeTetrahedraDisplacement.displacement n P) s)                   (Eq (LatticeTetrahedraDisplacement.sixVolume P)                     (instHMul.hMul (instHMul.hMul (instHSub.hSub n a) (instHSub.hSub n b)) (instHSub.hSub n c)))))",
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": "∀ {n a₁ b₁ c₁ a₂ b₂ c₂ : Int},   Int.instLEInt.le 1 n →     LatticeTetrahedraDisplacement.IsBalancedSplit (instHMul.hMul 3 n) a₁ b₁ c₁ →       LatticeTetrahedraDisplacement.IsBalancedSplit 0 a₂ b₂ c₂ →         And           (Eq             (instHAdd.hAdd (instHPow.hPow n 3)               (instHMul.hMul (instHMul.hMul (instHSub.hSub n a₁) (instHSub.hSub n b₁)) (instHSub.hSub n c₁)))             (instHPow.hPow n 3))           (Eq (instHMul.hMul (instHMul.hMul (instHSub.hSub n a₂) (instHSub.hSub n b₂)) (instHSub.hSub n c₂))             (instHPow.hPow n 3))",
+      "LatticeTetrahedraDisplacement.balancedSplit_unique": "∀ {m a₁ b₁ c₁ a₂ b₂ c₂ : Int},   LatticeTetrahedraDisplacement.IsBalancedSplit m a₁ b₁ c₁ →     LatticeTetrahedraDisplacement.IsBalancedSplit m a₂ b₂ c₂ → And (Eq a₁ a₂) (And (Eq b₁ b₂) (Eq c₁ c₂))",
+      "LatticeTetrahedraDisplacement.balancedSplit_complement": "∀ {n m a b c : Int},   Int.instLEInt.le m (instHMul.hMul 3 n) →     LatticeTetrahedraDisplacement.IsBalancedSplit m a b c →       LatticeTetrahedraDisplacement.IsBalancedSplit (instHSub.hSub (instHMul.hMul 3 n) m) (instHSub.hSub n c)         (instHSub.hSub n b) (instHSub.hSub n a)",
+      "LatticeTetrahedraDisplacement.smoothing_complement_bound": "∀ {n e₀ e₁ e₂ m a b c : Int},   Int.instLEInt.le e₀ n →     Int.instLEInt.le e₁ n →       Int.instLEInt.le e₂ n →         Eq (instHAdd.hAdd (instHAdd.hAdd e₀ e₁) e₂) m →           Int.instLEInt.le m (instHMul.hMul 3 n) →             LatticeTetrahedraDisplacement.IsBalancedSplit m a b c →               Int.instLEInt.le                 (instHMul.hMul (instHMul.hMul (instHSub.hSub n e₀) (instHSub.hSub n e₁)) (instHSub.hSub n e₂))                 (instHMul.hMul (instHMul.hMul (instHSub.hSub n a) (instHSub.hSub n b)) (instHSub.hSub n c))",
+      "LatticeTetrahedraDisplacement.hadamardMatrix_det_eq": "∀ (P : Fin 4 → Fin 3 → Int),   Eq (LatticeTetrahedraDisplacement.hadamardMatrix P).det     (instHMul.hMul (-4) (LatticeTetrahedraDisplacement.augMatrix P).det)",
+      "LatticeTetrahedraDisplacement.four_mul_sixVolume_eq": "∀ (P : Fin 4 → Fin 3 → Int),   Eq (instHMul.hMul 4 (LatticeTetrahedraDisplacement.sixVolume P))     (abs (LatticeTetrahedraDisplacement.hadamardMatrix P).det)",
+      "LatticeTetrahedraDisplacement.displacement_eq_six_mul_sub_assignWeight": "∀ {n : Int} (P : Fin 4 → Fin 3 → Int),   LatticeTetrahedraDisplacement.InCubeGrid n P →     Eq (LatticeTetrahedraDisplacement.displacement n P)       (instHSub.hSub (instHMul.hMul 6 n)         (LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.hadamardMatrix P)))",
+      "LatticeTetrahedraDisplacement.hadamardMatrix_inRhombicDodecahedronRows": "∀ {n : Int} (P : Fin 4 → Fin 3 → Int),   LatticeTetrahedraDisplacement.InCubeGrid n P →     LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n (LatticeTetrahedraDisplacement.hadamardMatrix P)",
+      "LatticeTetrahedraDisplacement.assignWeight_ge_three_of_det_ne_zero": "∀ (V : Matrix (Fin 3) (Fin 3) Int), Ne V.det 0 → Int.instLEInt.le 3 (LatticeTetrahedraDisplacement.assignWeight V)",
+      "LatticeTetrahedraDisplacement.hall_3x3": "∀ (B : Fin 3 → Fin 3 → Prop),   Not (Exists fun σ => ∀ (k : Fin 3), B k (EquivLike.toFunLike.coe σ k)) →     Or (Exists fun k => ∀ (p : Fin 3), Not (B k p))       (Or         (Exists fun k₁ =>           Exists fun k₂ => Exists fun p₀ => And (Ne k₁ k₂) (∀ (p : Fin 3), Ne p p₀ → And (Not (B k₁ p)) (Not (B k₂ p))))         (Exists fun p₀ => ∀ (k : Fin 3), Not (B k p₀)))",
+      "LatticeTetrahedraDisplacement.abs_affine_le_of_endpoints": "∀ {a b x m B : Int},   Int.instLEInt.le 0 m →     Int.instLEInt.le (abs x) m →       Int.instLEInt.le (abs (instHAdd.hAdd a (instHMul.hMul b m))) B →         Int.instLEInt.le (abs (instHAdd.hAdd a (instHMul.hMul b (Int.instNegInt.neg m)))) B →           Int.instLEInt.le (abs (instHAdd.hAdd a (instHMul.hMul b x))) B",
+      "LatticeTetrahedraDisplacement.det_eq_det9": "∀ (V : Matrix (Fin 3) (Fin 3) Int),   Eq V.det (LatticeTetrahedraDisplacement.det9 (V 0 0) (V 0 1) (V 0 2) (V 1 0) (V 1 1) (V 1 2) (V 2 0) (V 2 1) (V 2 2))",
+      "LatticeTetrahedraDisplacement.abs_det9_pm_one_le_four": "∀ {s00 s01 s02 s10 s11 s12 s20 s21 s22 : Int},   Or (Eq s00 1) (Eq s00 (-1)) →     Or (Eq s01 1) (Eq s01 (-1)) →       Or (Eq s02 1) (Eq s02 (-1)) →         Or (Eq s10 1) (Eq s10 (-1)) →           Or (Eq s11 1) (Eq s11 (-1)) →             Or (Eq s12 1) (Eq s12 (-1)) →               Or (Eq s20 1) (Eq s20 (-1)) →                 Or (Eq s21 1) (Eq s21 (-1)) →                   Or (Eq s22 1) (Eq s22 (-1)) →                     Int.instLEInt.le (abs (LatticeTetrahedraDisplacement.det9 s00 s01 s02 s10 s11 s12 s20 s21 s22)) 4"
+    },
+    "verify_axiom_queries_count": 26,
+    "trusted_definition_surface": [
+      "LatticeTetrahedraDisplacement.InCubeGrid (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.assignWeight._proof_1 (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.augMatrix (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.augMatrix._proof_1 (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.augMatrix.match_1 (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.det9 (LatticeTetrahedraDisplacement.HallAndEgervary)",
+      "LatticeTetrahedraDisplacement.displacement (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.displacement._proof_1 (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.hadamardMatrix (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.hadamardSign (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.hadamardSign.match_1 (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.permWeight (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.regularTet (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.regularTet.match_1 (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.sixVolume (LatticeTetrahedraDisplacement.Defs)",
+      "LatticeTetrahedraDisplacement.transportCost (LatticeTetrahedraDisplacement.Defs)"
+    ],
+    "custom_definition_count": 19,
+    "spec_comparator_checked": 28,
+    "spec_comparator_theorems_checked": 13,
+    "spec_comparator_definitions_checked": 15,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": "∀ (m : ℤ), 0 ≤ m → ∃ (a : ℤ) (b : ℤ) (c : ℤ), LatticeTetrahedraDisplacement.IsBalancedSplit m a b c ∧ ∀ (a' b' c' : ℤ), LatticeTetrahedraDisplacement.IsBalancedSplit m a' b' c' → a' = a ∧ b' = b ∧ c' = c",
+      "LatticeTetrahedraDisplacement.hadamard_reduction": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → 4 * LatticeTetrahedraDisplacement.sixVolume P = |(LatticeTetrahedraDisplacement.hadamardMatrix P).det| ∧ LatticeTetrahedraDisplacement.displacement n P = 6 * n - LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.hadamardMatrix P) ∧ LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n (LatticeTetrahedraDisplacement.hadamardMatrix P)",
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": "∀ {f₀ f₁ f₂ w p q r : ℤ}, 0 ≤ f₀ → 0 ≤ f₁ → 0 ≤ f₂ → f₀ + f₁ + f₂ = w → LatticeTetrahedraDisplacement.IsBalancedSplit w p q r → f₀ * f₁ * f₂ ≤ p * q * r",
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": "∀ {n : ℤ} (V : Matrix (Fin 3) (Fin 3) ℤ) (e : Fin 3 → ℤ), (∀ (k : Fin 3), 0 ≤ e k) → (∀ (k : Fin 3), e k ≤ n) → (∀ (k : Fin 3), |V k k| = 2 * n - e k) → (∀ (k p : Fin 3), k ≠ p → |V k p| ≤ e k) → |V.det| ≤ 4 * n ^ 3 + 4 * (n - e 0) * (n - e 1) * (n - e 2)",
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": "∀ (A : Matrix (Fin 3) (Fin 3) ℤ), (∀ (k p : Fin 3), 0 ≤ A k p) → ∃ (α : Fin 3 → ℤ) (β : Fin 3 → ℤ), (∀ (k : Fin 3), 0 ≤ α k) ∧ (∀ (p : Fin 3), 0 ≤ β p) ∧ (∀ (k p : Fin 3), A k p ≤ α k + β p) ∧ ∑ k : Fin 3, α k + ∑ p : Fin 3, β p = LatticeTetrahedraDisplacement.assignWeight A",
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": "∀ (V : Matrix (Fin 3) (Fin 3) ℤ) {p q r : ℤ}, LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.assignWeight V) p q r → |V.det| ≤ 4 * (p * q * r)",
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": "∀ {n : ℤ}, 1 ≤ n → ∀ (V : Matrix (Fin 3) (Fin 3) ℤ), LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V → (¬∃ (σ : Equiv.Perm (Fin 3)), ∀ (k : Fin 3), n ≤ |V k (σ k)|) → |V.det| ≤ 4 * n ^ 3",
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → 0 < LatticeTetrahedraDisplacement.sixVolume P → LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3",
+      "LatticeTetrahedraDisplacement.lower_regime_bound": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → ∀ {a b c : ℤ}, LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P) a b c → LatticeTetrahedraDisplacement.displacement n P ≤ 3 * n → LatticeTetrahedraDisplacement.sixVolume P ≤ n ^ 3 + (n - a) * (n - b) * (n - c)",
+      "LatticeTetrahedraDisplacement.upper_regime_bound": "∀ {n : ℤ}, 1 ≤ n → ∀ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P → ∀ {a b c : ℤ}, LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P - 3 * n) a b c → 3 * n ≤ LatticeTetrahedraDisplacement.displacement n P → LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3 → LatticeTetrahedraDisplacement.sixVolume P ≤ (n - a) * (n - b) * (n - c)",
+      "LatticeTetrahedraDisplacement.lower_regime_attained": "∀ {n s a b c : ℤ}, 1 ≤ n → 0 ≤ s → s ≤ 3 * n → LatticeTetrahedraDisplacement.IsBalancedSplit s a b c → ∃ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P ∧ Function.Injective P ∧ LatticeTetrahedraDisplacement.displacement n P = s ∧ LatticeTetrahedraDisplacement.sixVolume P = n ^ 3 + (n - a) * (n - b) * (n - c)",
+      "LatticeTetrahedraDisplacement.upper_regime_attained": "∀ {n s a b c : ℤ}, 1 ≤ n → 3 * n ≤ s → s ≤ 6 * n - 3 → LatticeTetrahedraDisplacement.IsBalancedSplit (s - 3 * n) a b c → ∃ (P : Fin 4 → Fin 3 → ℤ), LatticeTetrahedraDisplacement.InCubeGrid n P ∧ Function.Injective P ∧ LatticeTetrahedraDisplacement.displacement n P = s ∧ LatticeTetrahedraDisplacement.sixVolume P = (n - a) * (n - b) * (n - c)",
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": "∀ {n a₁ b₁ c₁ a₂ b₂ c₂ : ℤ}, 1 ≤ n → LatticeTetrahedraDisplacement.IsBalancedSplit (3 * n) a₁ b₁ c₁ → LatticeTetrahedraDisplacement.IsBalancedSplit 0 a₂ b₂ c₂ → n ^ 3 + (n - a₁) * (n - b₁) * (n - c₁) = n ^ 3 ∧ (n - a₂) * (n - b₂) * (n - c₂) = n ^ 3"
+    },
+    "statement_sha256": {
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": "5051107d4fc644a86dbe3312d995adc70d795589eafb7f3e8f264b00658b0305",
+      "LatticeTetrahedraDisplacement.hadamard_reduction": "6863f7aa1e731e2b24bc222de9bd9de933c17ac800a956cd1ce7c76fd4e9974f",
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": "6dc765dd85e5fd6ba483b0fe8cc2e85bd3e551b814538bc1f041ad4c9c006702",
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": "17dd7a4022f98be578bc17e79c01bc40d38bfb40610c7ce6b76fb07a1a25db2e",
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": "29f910e64c7c309b838e1e3e66fec92d87c4e23ef3be077af06b34ab46ceeaf9",
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": "0e3bd20fd0c9255e59bac75abf4a4b2257a4f7ed36ce674d7c874afc39c037e4",
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": "a30fd678024222f29008d501da1b286e9d46130400b15228dacc68dd5c6d2e98",
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": "3d3854c7fa1a5f94752d66482906e11ad07c7d75d5a0f08520ca6d76fa15b0c3",
+      "LatticeTetrahedraDisplacement.lower_regime_bound": "7e5a4f4718f073a2e7dc9eada123c9e8a08fe815c430aea87ddf7b4080e63bca",
+      "LatticeTetrahedraDisplacement.upper_regime_bound": "c6dcd452cff8917a1c43c36f7ffaf738458eb74285a76d27bedfed4ec5c83ccc",
+      "LatticeTetrahedraDisplacement.lower_regime_attained": "13887b57483292c63d7ca0112562eda159219c9c9574175f66f6101cb3e563a0",
+      "LatticeTetrahedraDisplacement.upper_regime_attained": "e6277aa1f235315d6394357502354017c0416c3aecae272f1b9338aed6e3442a",
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": "c7d678a8cf7d651c0948538b892f57b0877784acc1e5674a9b0ad12f34ba8e17"
+    },
+    "binders": {
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": 2,
+      "LatticeTetrahedraDisplacement.hadamard_reduction": 4,
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": 12,
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": 7,
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": 2,
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": 5,
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": 5,
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": 5,
+      "LatticeTetrahedraDisplacement.lower_regime_bound": 9,
+      "LatticeTetrahedraDisplacement.upper_regime_bound": 10,
+      "LatticeTetrahedraDisplacement.lower_regime_attained": 9,
+      "LatticeTetrahedraDisplacement.upper_regime_attained": 9,
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": 10
+    },
+    "witness_coverage": {
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": "required",
+      "LatticeTetrahedraDisplacement.hadamard_reduction": "required",
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": "required",
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": "required",
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": "required",
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": "required",
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": "required",
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": "required",
+      "LatticeTetrahedraDisplacement.lower_regime_bound": "required",
+      "LatticeTetrahedraDisplacement.upper_regime_bound": "required",
+      "LatticeTetrahedraDisplacement.lower_regime_attained": "required",
+      "LatticeTetrahedraDisplacement.upper_regime_attained": "required",
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": "required"
+    },
+    "nonvacuity": {
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": "∃ (m : ℤ) (_ : 0 ≤ m), True",
+      "LatticeTetrahedraDisplacement.hadamard_reduction": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P), True",
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": "∃ (f₀ : ℤ) (f₁ : ℤ) (f₂ : ℤ) (w : ℤ) (p : ℤ) (q : ℤ) (r : ℤ) (_ : 0 ≤ f₀) (_ : 0 ≤ f₁) (_ : 0 ≤ f₂) (_ : f₀ + f₁ + f₂ = w) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit w p q r), True",
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": "∃ (n : ℤ) (V : Matrix (Fin 3) (Fin 3) ℤ) (e : Fin 3 → ℤ) (_ : ∀ (k : Fin 3), 0 ≤ e k) (_ : ∀ (k : Fin 3), e k ≤ n) (_ : ∀ (k : Fin 3), |V k k| = 2 * n - e k) (_ : ∀ (k p : Fin 3), k ≠ p → |V k p| ≤ e k), True",
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": "∃ (A : Matrix (Fin 3) (Fin 3) ℤ) (_ : ∀ (k p : Fin 3), 0 ≤ A k p), True",
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": "∃ (V : Matrix (Fin 3) (Fin 3) ℤ) (p : ℤ) (q : ℤ) (r : ℤ) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.assignWeight V) p q r), True",
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": "∃ (n : ℤ) (_ : 1 ≤ n) (V : Matrix (Fin 3) (Fin 3) ℤ) (_ : LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V) (_ : ¬∃ (σ : Equiv.Perm (Fin 3)), ∀ (k : Fin 3), n ≤ |V k (σ k)|), True",
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P) (_ : 0 < LatticeTetrahedraDisplacement.sixVolume P), True",
+      "LatticeTetrahedraDisplacement.lower_regime_bound": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P) (a : ℤ) (b : ℤ) (c : ℤ) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P) a b c) (_ : LatticeTetrahedraDisplacement.displacement n P ≤ 3 * n), True",
+      "LatticeTetrahedraDisplacement.upper_regime_bound": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P) (a : ℤ) (b : ℤ) (c : ℤ) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P - 3 * n) a b c) (_ : 3 * n ≤ LatticeTetrahedraDisplacement.displacement n P) (_ : LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3), True",
+      "LatticeTetrahedraDisplacement.lower_regime_attained": "∃ (n : ℤ) (s : ℤ) (a : ℤ) (b : ℤ) (c : ℤ) (_ : 1 ≤ n) (_ : 0 ≤ s) (_ : s ≤ 3 * n) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit s a b c), True",
+      "LatticeTetrahedraDisplacement.upper_regime_attained": "∃ (n : ℤ) (s : ℤ) (a : ℤ) (b : ℤ) (c : ℤ) (_ : 1 ≤ n) (_ : 3 * n ≤ s) (_ : s ≤ 6 * n - 3) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (s - 3 * n) a b c), True",
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": "∃ (n : ℤ) (a₁ : ℤ) (b₁ : ℤ) (c₁ : ℤ) (a₂ : ℤ) (b₂ : ℤ) (c₂ : ℤ) (_ : 1 ≤ n) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (3 * n) a₁ b₁ c₁) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit 0 a₂ b₂ c₂), True"
+    },
+    "witnesses": {
+      "LatticeTetrahedraDisplacement.assignWeight_det_bound": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_assignWeight_det_bound"
+      ],
+      "LatticeTetrahedraDisplacement.balancedSplit_exists_unique": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_balancedSplit_exists_unique"
+      ],
+      "LatticeTetrahedraDisplacement.boundary_formulas_agree": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_boundary_formulas_agree"
+      ],
+      "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_dominant_diagonal_det_bound"
+      ],
+      "LatticeTetrahedraDisplacement.egervary_cover_3x3": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_egervary_cover_3x3"
+      ],
+      "LatticeTetrahedraDisplacement.hadamard_reduction": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_hadamard_reduction"
+      ],
+      "LatticeTetrahedraDisplacement.lower_regime_attained": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_attained"
+      ],
+      "LatticeTetrahedraDisplacement.lower_regime_bound": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_bound"
+      ],
+      "LatticeTetrahedraDisplacement.nondegenerate_displacement_le": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_nondegenerate_displacement_le"
+      ],
+      "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_rhombic_dodecahedron_no_matching_det_bound"
+      ],
+      "LatticeTetrahedraDisplacement.smoothing_product_bound": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_smoothing_product_bound"
+      ],
+      "LatticeTetrahedraDisplacement.upper_regime_attained": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_attained"
+      ],
+      "LatticeTetrahedraDisplacement.upper_regime_bound": [
+        "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_bound"
+      ]
+    },
+    "surface": [
+      "LatticeTetrahedraDisplacement.IsBalancedSplit",
+      "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows",
+      "LatticeTetrahedraDisplacement.assignWeight",
+      "LatticeTetrahedraDisplacement.permWeight",
+      "LatticeTetrahedraDisplacement.displacement",
+      "LatticeTetrahedraDisplacement.transportCost",
+      "LatticeTetrahedraDisplacement.regularTet",
+      "LatticeTetrahedraDisplacement.hadamardMatrix",
+      "LatticeTetrahedraDisplacement.hadamardSign",
+      "LatticeTetrahedraDisplacement.sixVolume",
+      "LatticeTetrahedraDisplacement.augMatrix",
+      "LatticeTetrahedraDisplacement.InCubeGrid"
+    ],
+    "domain_model_surface": [
+      "LatticeTetrahedraDisplacement.IsBalancedSplit",
+      "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows",
+      "LatticeTetrahedraDisplacement.assignWeight",
+      "LatticeTetrahedraDisplacement.permWeight",
+      "LatticeTetrahedraDisplacement.displacement",
+      "LatticeTetrahedraDisplacement.transportCost",
+      "LatticeTetrahedraDisplacement.regularTet",
+      "LatticeTetrahedraDisplacement.hadamardMatrix",
+      "LatticeTetrahedraDisplacement.hadamardSign",
+      "LatticeTetrahedraDisplacement.sixVolume",
+      "LatticeTetrahedraDisplacement.augMatrix",
+      "LatticeTetrahedraDisplacement.InCubeGrid"
+    ],
+    "footguns": [],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.hadamardSign"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.hadamardSign_neg",
+        "statement": "LatticeTetrahedraDisplacement.hadamardSign 1 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InCubeGrid",
+          "LatticeTetrahedraDisplacement.IsBalancedSplit",
+          "LatticeTetrahedraDisplacement.displacement"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_bound",
+        "statement": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P) (a : ℤ) (b : ℤ) (c : ℤ) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P - 3 * n) a b c) (_ : 3 * n ≤ LatticeTetrahedraDisplacement.displacement n P) (_ : LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.regularTet"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.regularTet_neg",
+        "statement": "LatticeTetrahedraDisplacement.regularTet 2 false 0 0 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InCubeGrid",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.inCubeGrid_pos",
+        "statement": "LatticeTetrahedraDisplacement.InCubeGrid 1 LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_boundary_formulas_agree",
+        "statement": "∃ (n : ℤ) (a₁ : ℤ) (b₁ : ℤ) (c₁ : ℤ) (a₂ : ℤ) (b₂ : ℤ) (c₂ : ℤ) (_ : 1 ≤ n) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (3 * n) a₁ b₁ c₁) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit 0 a₂ b₂ c₂), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.hadamardSign"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.hadamardSign_pos",
+        "statement": "LatticeTetrahedraDisplacement.hadamardSign 0 0 = 1 ∧ LatticeTetrahedraDisplacement.hadamardSign 0 2 = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.assignWeight"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.assignWeight_pos",
+        "statement": "LatticeTetrahedraDisplacement.assignWeight 1 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_smoothing_product_bound",
+        "statement": "∃ (f₀ : ℤ) (f₁ : ℤ) (f₂ : ℤ) (w : ℤ) (p : ℤ) (q : ℤ) (r : ℤ) (_ : 0 ≤ f₀) (_ : 0 ≤ f₁) (_ : 0 ≤ f₂) (_ : f₀ + f₁ + f₂ = w) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit w p q r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.transportCost",
+          "LatticeTetrahedraDisplacement.regularTet"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.transportCost_neg",
+        "statement": "LatticeTetrahedraDisplacement.transportCost 1 (LatticeTetrahedraDisplacement.regularTet 1 false) true 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.augMatrix",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.augMatrix_neg",
+        "statement": "LatticeTetrahedraDisplacement.augMatrix LatticeTetrahedraDisplacement.Sanity.unitSimplex 0 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.isBalancedSplit_neg",
+        "statement": "¬LatticeTetrahedraDisplacement.IsBalancedSplit 5 1 1 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.inRhombicDodecahedronRows_pos",
+        "statement": "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_balancedSplit_exists_unique",
+        "statement": "∃ (m : ℤ) (_ : 0 ≤ m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.isBalancedSplit_pos",
+        "statement": "LatticeTetrahedraDisplacement.IsBalancedSplit 5 1 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.hadamardMatrix",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.hadamardMatrix_neg",
+        "statement": "LatticeTetrahedraDisplacement.hadamardMatrix LatticeTetrahedraDisplacement.Sanity.unitSimplex 0 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.hadamardMatrix",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.hadamardMatrix_pos",
+        "statement": "LatticeTetrahedraDisplacement.hadamardMatrix LatticeTetrahedraDisplacement.Sanity.unitSimplex 0 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_dominant_diagonal_det_bound",
+        "statement": "∃ (n : ℤ) (V : Matrix (Fin 3) (Fin 3) ℤ) (e : Fin 3 → ℤ) (_ : ∀ (k : Fin 3), 0 ≤ e k) (_ : ∀ (k : Fin 3), e k ≤ n) (_ : ∀ (k : Fin 3), |V k k| = 2 * n - e k) (_ : ∀ (k p : Fin 3), k ≠ p → |V k p| ≤ e k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit",
+          "LatticeTetrahedraDisplacement.assignWeight"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_assignWeight_det_bound",
+        "statement": "∃ (V : Matrix (Fin 3) (Fin 3) ℤ) (p : ℤ) (q : ℤ) (r : ℤ) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.assignWeight V) p q r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.permWeight"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.permWeight_neg",
+        "statement": "LatticeTetrahedraDisplacement.permWeight 0 1 ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.displacement",
+          "LatticeTetrahedraDisplacement.regularTet"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.displacement_pos",
+        "statement": "LatticeTetrahedraDisplacement.displacement 1 (LatticeTetrahedraDisplacement.regularTet 1 false) = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_egervary_cover_3x3",
+        "statement": "∃ (A : Matrix (Fin 3) (Fin 3) ℤ) (_ : ∀ (k p : Fin 3), 0 ≤ A k p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_rhombic_dodecahedron_no_matching_det_bound",
+        "statement": "∃ (n : ℤ) (_ : 1 ≤ n) (V : Matrix (Fin 3) (Fin 3) ℤ) (_ : LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V) (_ : ¬∃ (σ : Equiv.Perm (Fin 3)), ∀ (k : Fin 3), n ≤ |V k (σ k)|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InCubeGrid",
+          "LatticeTetrahedraDisplacement.sixVolume"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_nondegenerate_displacement_le",
+        "statement": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P) (_ : 0 < LatticeTetrahedraDisplacement.sixVolume P), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InCubeGrid",
+          "LatticeTetrahedraDisplacement.Sanity.outOfGrid"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.inCubeGrid_neg",
+        "statement": "¬LatticeTetrahedraDisplacement.InCubeGrid 1 LatticeTetrahedraDisplacement.Sanity.outOfGrid"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InRhombicDodecahedronRows"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.inRhombicDodecahedronRows_neg",
+        "statement": "¬LatticeTetrahedraDisplacement.InRhombicDodecahedronRows 1 !![2, 2, 0; 0, 0, 0; 0, 0, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.displacement",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.displacement_neg",
+        "statement": "LatticeTetrahedraDisplacement.displacement 1 LatticeTetrahedraDisplacement.Sanity.unitSimplex ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.sixVolume",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.sixVolume_pos",
+        "statement": "LatticeTetrahedraDisplacement.sixVolume LatticeTetrahedraDisplacement.Sanity.unitSimplex = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InCubeGrid",
+          "LatticeTetrahedraDisplacement.IsBalancedSplit",
+          "LatticeTetrahedraDisplacement.displacement"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_bound",
+        "statement": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P) (a : ℤ) (b : ℤ) (c : ℤ) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P) a b c) (_ : LatticeTetrahedraDisplacement.displacement n P ≤ 3 * n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.assignWeight"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.assignWeight_neg",
+        "statement": "LatticeTetrahedraDisplacement.assignWeight 0 ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.permWeight"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.permWeight_pos",
+        "statement": "LatticeTetrahedraDisplacement.permWeight 1 1 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_lower_regime_attained",
+        "statement": "∃ (n : ℤ) (s : ℤ) (a : ℤ) (b : ℤ) (c : ℤ) (_ : 1 ≤ n) (_ : 0 ≤ s) (_ : s ≤ 3 * n) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit s a b c), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.InCubeGrid"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_hadamard_reduction",
+        "statement": "∃ (n : ℤ) (_ : 1 ≤ n) (P : Fin 4 → Fin 3 → ℤ) (_ : LatticeTetrahedraDisplacement.InCubeGrid n P), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.regularTet"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.regularTet_pos",
+        "statement": "LatticeTetrahedraDisplacement.regularTet 2 false 1 0 = 2 ∧ LatticeTetrahedraDisplacement.regularTet 2 true 0 2 = 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.augMatrix",
+          "LatticeTetrahedraDisplacement.Sanity.unitSimplex"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.augMatrix_pos",
+        "statement": "LatticeTetrahedraDisplacement.augMatrix LatticeTetrahedraDisplacement.Sanity.unitSimplex 0 0 = 1 ∧ LatticeTetrahedraDisplacement.augMatrix LatticeTetrahedraDisplacement.Sanity.unitSimplex 1 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.sixVolume"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.sixVolume_neg",
+        "statement": "(LatticeTetrahedraDisplacement.sixVolume fun (x : Fin 4) (x_1 : Fin 3) => 0) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.transportCost",
+          "LatticeTetrahedraDisplacement.regularTet"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.transportCost_pos",
+        "statement": "LatticeTetrahedraDisplacement.transportCost 1 (LatticeTetrahedraDisplacement.regularTet 1 false) false 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LatticeTetrahedraDisplacement.IsBalancedSplit"
+        ],
+        "name": "LatticeTetrahedraDisplacement.Sanity.nonvac_upper_regime_attained",
+        "statement": "∃ (n : ℤ) (s : ℤ) (a : ℤ) (b : ℤ) (c : ℤ) (_ : 1 ≤ n) (_ : 3 * n ≤ s) (_ : s ≤ 6 * n - 3) (_ : LatticeTetrahedraDisplacement.IsBalancedSplit (s - 3 * n) a b c), True"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "LatticeTetrahedraDisplacement.Sanity.assignWeight_pos",
+        "LatticeTetrahedraDisplacement.Sanity.augMatrix_pos",
+        "LatticeTetrahedraDisplacement.Sanity.displacement_pos",
+        "LatticeTetrahedraDisplacement.Sanity.hadamardMatrix_pos",
+        "LatticeTetrahedraDisplacement.Sanity.hadamardSign_pos",
+        "LatticeTetrahedraDisplacement.Sanity.inCubeGrid_pos",
+        "LatticeTetrahedraDisplacement.Sanity.inRhombicDodecahedronRows_pos",
+        "LatticeTetrahedraDisplacement.Sanity.isBalancedSplit_pos",
+        "LatticeTetrahedraDisplacement.Sanity.permWeight_pos",
+        "LatticeTetrahedraDisplacement.Sanity.regularTet_pos",
+        "LatticeTetrahedraDisplacement.Sanity.sixVolume_pos",
+        "LatticeTetrahedraDisplacement.Sanity.transportCost_pos"
+      ],
+      "negative": [
+        "LatticeTetrahedraDisplacement.Sanity.assignWeight_neg",
+        "LatticeTetrahedraDisplacement.Sanity.augMatrix_neg",
+        "LatticeTetrahedraDisplacement.Sanity.displacement_neg",
+        "LatticeTetrahedraDisplacement.Sanity.hadamardMatrix_neg",
+        "LatticeTetrahedraDisplacement.Sanity.hadamardSign_neg",
+        "LatticeTetrahedraDisplacement.Sanity.inCubeGrid_neg",
+        "LatticeTetrahedraDisplacement.Sanity.inRhombicDodecahedronRows_neg",
+        "LatticeTetrahedraDisplacement.Sanity.isBalancedSplit_neg",
+        "LatticeTetrahedraDisplacement.Sanity.permWeight_neg",
+        "LatticeTetrahedraDisplacement.Sanity.regularTet_neg",
+        "LatticeTetrahedraDisplacement.Sanity.sixVolume_neg",
+        "LatticeTetrahedraDisplacement.Sanity.transportCost_neg"
+      ]
+    }
+  }
+}

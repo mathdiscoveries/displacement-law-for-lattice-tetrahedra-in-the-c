@@ -1,0 +1,164 @@
+LatticeTetrahedraDisplacement.balancedSplit_exists_unique : ∀ (m : ℤ),
+  0 ≤ m →
+    ∃ a b c,
+      LatticeTetrahedraDisplacement.IsBalancedSplit m a b c ∧
+        ∀ (a' b' c' : ℤ), LatticeTetrahedraDisplacement.IsBalancedSplit m a' b' c' → a' = a ∧ b' = b ∧ c' = c
+'LatticeTetrahedraDisplacement.balancedSplit_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.hadamard_reduction : ∀ {n : ℤ},
+  1 ≤ n →
+    ∀ (P : Fin 4 → Fin 3 → ℤ),
+      LatticeTetrahedraDisplacement.InCubeGrid n P →
+        4 * LatticeTetrahedraDisplacement.sixVolume P = |(LatticeTetrahedraDisplacement.hadamardMatrix P).det| ∧
+          LatticeTetrahedraDisplacement.displacement n P =
+              6 * n - LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.hadamardMatrix P) ∧
+            LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n (LatticeTetrahedraDisplacement.hadamardMatrix P)
+'LatticeTetrahedraDisplacement.hadamard_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.smoothing_product_bound : ∀ {f₀ f₁ f₂ w p q r : ℤ},
+  0 ≤ f₀ →
+    0 ≤ f₁ →
+      0 ≤ f₂ → f₀ + f₁ + f₂ = w → LatticeTetrahedraDisplacement.IsBalancedSplit w p q r → f₀ * f₁ * f₂ ≤ p * q * r
+'LatticeTetrahedraDisplacement.smoothing_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.dominant_diagonal_det_bound : ∀ {n : ℤ} (V : Matrix (Fin 3) (Fin 3) ℤ) (e : Fin 3 → ℤ),
+  (∀ (k : Fin 3), 0 ≤ e k) →
+    (∀ (k : Fin 3), e k ≤ n) →
+      (∀ (k : Fin 3), |V k k| = 2 * n - e k) →
+        (∀ (k p : Fin 3), k ≠ p → |V k p| ≤ e k) → |V.det| ≤ 4 * n ^ 3 + 4 * (n - e 0) * (n - e 1) * (n - e 2)
+'LatticeTetrahedraDisplacement.dominant_diagonal_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTetrahedraDisplacement.egervary_cover_3x3 : ∀ (A : Matrix (Fin 3) (Fin 3) ℤ),
+  (∀ (k p : Fin 3), 0 ≤ A k p) →
+    ∃ α β,
+      (∀ (k : Fin 3), 0 ≤ α k) ∧
+        (∀ (p : Fin 3), 0 ≤ β p) ∧
+          (∀ (k p : Fin 3), A k p ≤ α k + β p) ∧ ∑ k, α k + ∑ p, β p = LatticeTetrahedraDisplacement.assignWeight A
+'LatticeTetrahedraDisplacement.egervary_cover_3x3' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTetrahedraDisplacement.assignWeight_det_bound : ∀ (V : Matrix (Fin 3) (Fin 3) ℤ) {p q r : ℤ},
+  LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.assignWeight V) p q r →
+    |V.det| ≤ 4 * (p * q * r)
+'LatticeTetrahedraDisplacement.assignWeight_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound : ∀ {n : ℤ},
+  1 ≤ n →
+    ∀ (V : Matrix (Fin 3) (Fin 3) ℤ),
+      LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n V →
+        (¬∃ σ, ∀ (k : Fin 3), n ≤ |V k (σ k)|) → |V.det| ≤ 4 * n ^ 3
+'LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeTetrahedraDisplacement.nondegenerate_displacement_le : ∀ {n : ℤ},
+  1 ≤ n →
+    ∀ (P : Fin 4 → Fin 3 → ℤ),
+      LatticeTetrahedraDisplacement.InCubeGrid n P →
+        0 < LatticeTetrahedraDisplacement.sixVolume P → LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3
+'LatticeTetrahedraDisplacement.nondegenerate_displacement_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.lower_regime_bound : ∀ {n : ℤ},
+  1 ≤ n →
+    ∀ (P : Fin 4 → Fin 3 → ℤ),
+      LatticeTetrahedraDisplacement.InCubeGrid n P →
+        ∀ {a b c : ℤ},
+          LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P) a b c →
+            LatticeTetrahedraDisplacement.displacement n P ≤ 3 * n →
+              LatticeTetrahedraDisplacement.sixVolume P ≤ n ^ 3 + (n - a) * (n - b) * (n - c)
+'LatticeTetrahedraDisplacement.lower_regime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.upper_regime_bound : ∀ {n : ℤ},
+  1 ≤ n →
+    ∀ (P : Fin 4 → Fin 3 → ℤ),
+      LatticeTetrahedraDisplacement.InCubeGrid n P →
+        ∀ {a b c : ℤ},
+          LatticeTetrahedraDisplacement.IsBalancedSplit (LatticeTetrahedraDisplacement.displacement n P - 3 * n) a b c →
+            3 * n ≤ LatticeTetrahedraDisplacement.displacement n P →
+              LatticeTetrahedraDisplacement.displacement n P ≤ 6 * n - 3 →
+                LatticeTetrahedraDisplacement.sixVolume P ≤ (n - a) * (n - b) * (n - c)
+'LatticeTetrahedraDisplacement.upper_regime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.lower_regime_attained : ∀ {n s a b c : ℤ},
+  1 ≤ n →
+    0 ≤ s →
+      s ≤ 3 * n →
+        LatticeTetrahedraDisplacement.IsBalancedSplit s a b c →
+          ∃ P,
+            LatticeTetrahedraDisplacement.InCubeGrid n P ∧
+              Function.Injective P ∧
+                LatticeTetrahedraDisplacement.displacement n P = s ∧
+                  LatticeTetrahedraDisplacement.sixVolume P = n ^ 3 + (n - a) * (n - b) * (n - c)
+'LatticeTetrahedraDisplacement.lower_regime_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.upper_regime_attained : ∀ {n s a b c : ℤ},
+  1 ≤ n →
+    3 * n ≤ s →
+      s ≤ 6 * n - 3 →
+        LatticeTetrahedraDisplacement.IsBalancedSplit (s - 3 * n) a b c →
+          ∃ P,
+            LatticeTetrahedraDisplacement.InCubeGrid n P ∧
+              Function.Injective P ∧
+                LatticeTetrahedraDisplacement.displacement n P = s ∧
+                  LatticeTetrahedraDisplacement.sixVolume P = (n - a) * (n - b) * (n - c)
+'LatticeTetrahedraDisplacement.upper_regime_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.boundary_formulas_agree : ∀ {n a₁ b₁ c₁ a₂ b₂ c₂ : ℤ},
+  1 ≤ n →
+    LatticeTetrahedraDisplacement.IsBalancedSplit (3 * n) a₁ b₁ c₁ →
+      LatticeTetrahedraDisplacement.IsBalancedSplit 0 a₂ b₂ c₂ →
+        n ^ 3 + (n - a₁) * (n - b₁) * (n - c₁) = n ^ 3 ∧ (n - a₂) * (n - b₂) * (n - c₂) = n ^ 3
+'LatticeTetrahedraDisplacement.boundary_formulas_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.balancedSplit_unique : ∀ {m a₁ b₁ c₁ a₂ b₂ c₂ : ℤ},
+  LatticeTetrahedraDisplacement.IsBalancedSplit m a₁ b₁ c₁ →
+    LatticeTetrahedraDisplacement.IsBalancedSplit m a₂ b₂ c₂ → a₁ = a₂ ∧ b₁ = b₂ ∧ c₁ = c₂
+'LatticeTetrahedraDisplacement.balancedSplit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.balancedSplit_complement : ∀ {n m a b c : ℤ},
+  m ≤ 3 * n →
+    LatticeTetrahedraDisplacement.IsBalancedSplit m a b c →
+      LatticeTetrahedraDisplacement.IsBalancedSplit (3 * n - m) (n - c) (n - b) (n - a)
+'LatticeTetrahedraDisplacement.balancedSplit_complement' depends on axioms: [propext, Quot.sound]
+@LatticeTetrahedraDisplacement.smoothing_complement_bound : ∀ {n e₀ e₁ e₂ m a b c : ℤ},
+  e₀ ≤ n →
+    e₁ ≤ n →
+      e₂ ≤ n →
+        e₀ + e₁ + e₂ = m →
+          m ≤ 3 * n →
+            LatticeTetrahedraDisplacement.IsBalancedSplit m a b c →
+              (n - e₀) * (n - e₁) * (n - e₂) ≤ (n - a) * (n - b) * (n - c)
+'LatticeTetrahedraDisplacement.smoothing_complement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTetrahedraDisplacement.hadamardMatrix_det_eq : ∀ (P : Fin 4 → Fin 3 → ℤ),
+  (LatticeTetrahedraDisplacement.hadamardMatrix P).det = -4 * (LatticeTetrahedraDisplacement.augMatrix P).det
+'LatticeTetrahedraDisplacement.hadamardMatrix_det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTetrahedraDisplacement.four_mul_sixVolume_eq : ∀ (P : Fin 4 → Fin 3 → ℤ),
+  4 * LatticeTetrahedraDisplacement.sixVolume P = |(LatticeTetrahedraDisplacement.hadamardMatrix P).det|
+'LatticeTetrahedraDisplacement.four_mul_sixVolume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.displacement_eq_six_mul_sub_assignWeight : ∀ {n : ℤ} (P : Fin 4 → Fin 3 → ℤ),
+  LatticeTetrahedraDisplacement.InCubeGrid n P →
+    LatticeTetrahedraDisplacement.displacement n P =
+      6 * n - LatticeTetrahedraDisplacement.assignWeight (LatticeTetrahedraDisplacement.hadamardMatrix P)
+'LatticeTetrahedraDisplacement.displacement_eq_six_mul_sub_assignWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeTetrahedraDisplacement.hadamardMatrix_inRhombicDodecahedronRows : ∀ {n : ℤ} (P : Fin 4 → Fin 3 → ℤ),
+  LatticeTetrahedraDisplacement.InCubeGrid n P →
+    LatticeTetrahedraDisplacement.InRhombicDodecahedronRows n (LatticeTetrahedraDisplacement.hadamardMatrix P)
+'LatticeTetrahedraDisplacement.hadamardMatrix_inRhombicDodecahedronRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LatticeTetrahedraDisplacement.assignWeight_ge_three_of_det_ne_zero : ∀ (V : Matrix (Fin 3) (Fin 3) ℤ),
+  V.det ≠ 0 → 3 ≤ LatticeTetrahedraDisplacement.assignWeight V
+'LatticeTetrahedraDisplacement.assignWeight_ge_three_of_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LatticeTetrahedraDisplacement.hall_3x3 : ∀ (B : Fin 3 → Fin 3 → Prop),
+  (¬∃ σ, ∀ (k : Fin 3), B k (σ k)) →
+    (∃ k, ∀ (p : Fin 3), ¬B k p) ∨
+      (∃ k₁ k₂ p₀, k₁ ≠ k₂ ∧ ∀ (p : Fin 3), p ≠ p₀ → ¬B k₁ p ∧ ¬B k₂ p) ∨ ∃ p₀, ∀ (k : Fin 3), ¬B k p₀
+'LatticeTetrahedraDisplacement.hall_3x3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.abs_affine_le_of_endpoints : ∀ {a b x m B : ℤ},
+  0 ≤ m → |x| ≤ m → |a + b * m| ≤ B → |a + b * -m| ≤ B → |a + b * x| ≤ B
+'LatticeTetrahedraDisplacement.abs_affine_le_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTetrahedraDisplacement.det_eq_det9 : ∀ (V : Matrix (Fin 3) (Fin 3) ℤ),
+  V.det = LatticeTetrahedraDisplacement.det9 (V 0 0) (V 0 1) (V 0 2) (V 1 0) (V 1 1) (V 1 2) (V 2 0) (V 2 1) (V 2 2)
+'LatticeTetrahedraDisplacement.det_eq_det9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeTetrahedraDisplacement.abs_det9_pm_one_le_four : ∀ {s00 s01 s02 s10 s11 s12 s20 s21 s22 : ℤ},
+  s00 = 1 ∨ s00 = -1 →
+    s01 = 1 ∨ s01 = -1 →
+      s02 = 1 ∨ s02 = -1 →
+        s10 = 1 ∨ s10 = -1 →
+          s11 = 1 ∨ s11 = -1 →
+            s12 = 1 ∨ s12 = -1 →
+              s20 = 1 ∨ s20 = -1 →
+                s21 = 1 ∨ s21 = -1 →
+                  s22 = 1 ∨ s22 = -1 → |LatticeTetrahedraDisplacement.det9 s00 s01 s02 s10 s11 s12 s20 s21 s22| ≤ 4
+'LatticeTetrahedraDisplacement.abs_det9_pm_one_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTetrahedraDisplacement.lowerWitness : ℤ → ℤ → ℤ → ℤ → Fin 4 → Fin 3 → ℤ
+'LatticeTetrahedraDisplacement.lowerWitness' does not depend on any axioms

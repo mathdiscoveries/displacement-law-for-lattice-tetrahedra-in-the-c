@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LatticeTetrahedraDisplacement.balancedSplit_exists_unique",
+    "LatticeTetrahedraDisplacement.hadamard_reduction",
+    "LatticeTetrahedraDisplacement.smoothing_product_bound",
+    "LatticeTetrahedraDisplacement.dominant_diagonal_det_bound",
+    "LatticeTetrahedraDisplacement.egervary_cover_3x3",
+    "LatticeTetrahedraDisplacement.assignWeight_det_bound",
+    "LatticeTetrahedraDisplacement.rhombic_dodecahedron_no_matching_det_bound",
+    "LatticeTetrahedraDisplacement.nondegenerate_displacement_le",
+    "LatticeTetrahedraDisplacement.lower_regime_bound",
+    "LatticeTetrahedraDisplacement.upper_regime_bound",
+    "LatticeTetrahedraDisplacement.lower_regime_attained",
+    "LatticeTetrahedraDisplacement.upper_regime_attained",
+    "LatticeTetrahedraDisplacement.boundary_formulas_agree"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

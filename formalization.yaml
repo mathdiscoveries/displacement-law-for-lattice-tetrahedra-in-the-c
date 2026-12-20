@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Displacement Law for Lattice Tetrahedra in the Cube: Balanced-Product Maxima"
+  description: "For an integer n >= 1, let P be four points in the cube grid {0,...,n}^3 and let s(P) be the minimum total taxicab (L1) distance over both inscribed regular tetrahedra T_0, T_1 and all 24 vertex bijections. Let D(P) = 6 * Vol(P) = |det [1 | P]|. We prove unconditionally in pure-kernel Lean 4 that every non-degenerate lattice tetrahedron satisfies s(P) <= 6n - 3; for s(P) <= 3n, D(P) <= n^3 + (n-a)(n-b)(n-c) where (a,b,c) is the balanced 3-part integer split of s(P); for 3n <= s(P) <= 6n - 3, D(P) <= (n-a)(n-b)(n-c) where (a,b,c) is the balanced split of s(P) - 3n; both bounds agree at s = 3n (giving n^3) and are attained by explicit four-distinct-point grid witnesses for every s in 0..6n-3. The proof establishes the Hadamard reduction to 3x3 matrices in the rhombic dodecahedron RD_n, dominant-diagonal and vertex bounds via 3x3 Hall's theorem, and a self-contained 3x3 Egervary cover theorem with zero external hypotheses. Companion page: https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52B20", "52C07", "15A15"]
+
+sources:
+  - title: "Displacement Law for Lattice Tetrahedra in the Cube: Balanced-Product Maxima"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c"
+    type: paper
+    location: "https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research destination stating the lattice-tetrahedron displacement law formalized across all 13 compared theorems in this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Largest j-simplices in d-cubes: some relatives of the Hadamard maximum determinant problem"
+    authors:
+      - "M. Hudelson"
+      - "V. Klee"
+      - "D. Larman"
+    id: "https://doi.org/10.1016/0024-3795(95)00541-2"
+    type: paper
+    location: "Linear Algebra Appl. 241-243 (1996), 519-598 (Zbl 0861.15004)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source verified from its zbMATH review Zbl 0861.15004 (full article not read). Solves the unconstrained largest j-simplex in a d-cube for j = 2, 3, covering only the s = 0 endpoint D = 2n^3 attained by the two inscribed regular tetrahedra; not a dependency of the Lean proofs."
+  - title: "OEIS A103656: Number of tetrahedra with vertices in {0,...,n}^3"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A103656"
+    type: other
+    location: "https://oeis.org/A103656"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background neighbour record read from the OEIS API. Enumerates non-degenerate lattice tetrahedra in the (n+1)^3 grid without a displacement-indexed volume law; not a dependency of the Lean proofs."
+  - title: "OEIS A103657: Number of distinct volumes of tetrahedra with vertices in {0,...,n}^3"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A103657"
+    type: other
+    location: "https://oeis.org/A103657"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background neighbour record read from the OEIS API. Counts distinct lattice-tetrahedron volumes in the cube grid without a displacement-indexed law; not a dependency of the Lean proofs."
+  - title: "OEIS A366158: Number of distinct determinants of 3x3 matrices with entries in {0,...,n}"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A366158"
+    type: other
+    location: "https://oeis.org/A366158"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background neighbour record read from the OEIS API. Related 3x3 lattice-determinant enumeration without a displacement-indexed maximum law; not a dependency of the Lean proofs."
+
+related_formalizations: []
+
+status:
+  scope: "100% pure-kernel Lean 4 (v4.35.0 with targeted Mathlib imports; zero sorry, zero native_decide, standard axioms only in Solution.lean and the LatticeTetrahedraDisplacement library; Challenge.lean intentionally holds Palomar Comparator sorry placeholders). All 13 compared theorems (6 core main theorem parts + 7 self-contained structural lemmas including the 3x3 Egervary cover theorem) are proved unconditionally with zero external hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM and local machine"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build on Solution.lean and LatticeTetrahedraDisplacement, plus Verify.lean axiom checks; Challenge.lean retains Palomar Comparator sorry placeholders, and independent Palomar Comparator verification runs in the Palomar submission pipeline after submission)."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via LatticeTetrahedraDisplacement/Verify.lean (26 direct #print axioms queries on 13 compared theorems and 13 explicitly listed supporting declarations across Smoothing, Hadamard, HallAndEgervary, DominantAndRD, and Witnesses, checking Defs transitively and omitting unlisted public definitions such as upperWitness; Solution.lean re-exports LatticeTetrahedraDisplacement, and LatticeTetrahedraDisplacement/Sanity.lean is built separately with 24 definition tests and 13 hypothesis-satisfiability witnesses; zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only). An automated statement-fidelity assessment mapped all 13 formal Lean theorem statements against their informal statements, witness checks, and domain conventions. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "LatticeTetrahedraDisplacement"
+  theorems:
+    - name: "balancedSplit_exists_unique"
+      informal: "Every integer m >= 0 has a unique balanced 3-part integer split (a, b, c) with 0 <= a, a + b + c = m, and a <= b <= c <= a + 1."
+    - name: "hadamard_reduction"
+      informal: "Lemma 1: for n >= 1 and P in {0,...,n}^3, the 3x3 Hadamard matrix V = hadamardMatrix P satisfies 4 * D(P) = |det V|, s(P) = 6n - w(V), and every row of V lies in the rhombic dodecahedron RD_n."
+    - name: "smoothing_product_bound"
+      informal: "Lemma 2: among nonnegative integer triples (f_0, f_1, f_2) summing to w, f_0 * f_1 * f_2 <= p * q * r for the balanced split (p, q, r) of w."
+    - name: "dominant_diagonal_det_bound"
+      informal: "Lemma 3: for a 3x3 integer matrix V with |V[k][k]| = 2n - e_k and |V[k][p]| <= e_k (p != k, 0 <= e_k <= n), |det V| <= 4 n^3 + 4 (n - e_0)(n - e_1)(n - e_2)."
+    - name: "egervary_cover_3x3"
+      informal: "3x3 Egervary cover theorem: every entrywise-nonnegative 3x3 integer matrix A admits nonnegative integer potentials alpha, beta with A[k][p] <= alpha_k + beta_p and sum alpha + sum beta = w(A)."
+    - name: "assignWeight_det_bound"
+      informal: "Lemma 5: for every 3x3 integer matrix V and balanced split (p, q, r) of w(V), |det V| <= 4 * p * q * r."
+    - name: "rhombic_dodecahedron_no_matching_det_bound"
+      informal: "Lemma 4 and Hall case (b): for n >= 1 and V with rows in RD_n admitting no permutation matching with all |V[k][sigma k]| >= n, |det V| <= 4 n^3."
+    - name: "nondegenerate_displacement_le"
+      informal: "Main Theorem Part 1: every non-degenerate lattice tetrahedron P in {0,...,n}^3 (n >= 1, D(P) > 0) satisfies s(P) <= 6n - 3."
+    - name: "lower_regime_bound"
+      informal: "Main Theorem Part 2: for n >= 1 and P in {0,...,n}^3 with s(P) <= 3n and balanced split (a, b, c) of s(P), D(P) <= n^3 + (n - a)(n - b)(n - c)."
+    - name: "upper_regime_bound"
+      informal: "Main Theorem Part 3: for n >= 1 and P in {0,...,n}^3 with 3n <= s(P) <= 6n - 3 and balanced split (a, b, c) of s(P) - 3n, D(P) <= (n - a)(n - b)(n - c)."
+    - name: "lower_regime_attained"
+      informal: "Main Theorem Part 4a: for every n >= 1 and 0 <= s <= 3n with balanced split (a, b, c) of s, four distinct points P in {0,...,n}^3 attain s(P) = s and D(P) = n^3 + (n - a)(n - b)(n - c)."
+    - name: "upper_regime_attained"
+      informal: "Main Theorem Part 4b: for every n >= 1 and 3n <= s <= 6n - 3 with balanced split (a, b, c) of s - 3n, four distinct points P in {0,...,n}^3 attain s(P) = s and D(P) = (n - a)(n - b)(n - c)."
+    - name: "boundary_formulas_agree"
+      informal: "Main Theorem Part 4c: at s = 3n (for n >= 1), both regime formulas evaluate to n^3."

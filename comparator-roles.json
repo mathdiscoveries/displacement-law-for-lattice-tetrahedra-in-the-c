@@ -18,6 +18,6 @@
     "LatticeTetrahedraDisplacement.upper_regime_bound": "core",
     "LatticeTetrahedraDisplacement.lower_regime_attained": "core",
     "LatticeTetrahedraDisplacement.upper_regime_attained": "core",
-    "LatticeTetrahedraDisplacement.boundary_formulas_agree": "core"
+    "LatticeTetrahedraDisplacement.boundary_formulas_agree": "aux"
   }
 }

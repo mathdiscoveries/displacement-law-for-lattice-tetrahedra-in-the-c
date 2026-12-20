@@ -6,7 +6,7 @@
     }
   ],
   "title": "Displacement Law for Lattice Tetrahedra in the Cube: Balanced-Product Maxima",
-  "description": "Unconditional pure-kernel Lean 4 formalization of the displacement law for lattice tetrahedra in {0,...,n}^3 across all 13 compared theorems (6 core theorem parts + 7 structural lemmas including a self-contained 3x3 Egervary cover theorem; zero sorry, zero native_decide, standard axioms only in Solution.lean and the proved library). Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c",
+  "description": "Unconditional pure-kernel Lean 4 formalization of the displacement law for lattice tetrahedra in {0,...,n}^3 across all 13 compared declarations (5 core main theorems + 8 supporting statements: the s = 3n boundary identity and 7 structural lemmas including a self-contained 3x3 Egervary cover theorem; zero sorry, zero native_decide, standard axioms only in Solution.lean and the proved library). Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -29,6 +29,26 @@
     },
     {
       "identifier": "https://doi.org/10.1016/0024-3795(95)00541-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/jlms/s1-10.37.26",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/nav.3800020109",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/10367",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-020-00187-y",
       "relation": "references",
       "resource_type": "publication-article"
     }

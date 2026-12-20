@@ -35,24 +35,72 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source verified from its zbMATH review Zbl 0861.15004 (full article not read). Solves the unconstrained largest j-simplex in a d-cube for j = 2, 3, covering only the s = 0 endpoint D = 2n^3 attained by the two inscribed regular tetrahedra; not a dependency of the Lean proofs."
-  - title: "OEIS A103656: Number of tetrahedra with vertices in {0,...,n}^3"
+  - title: "On representatives of subsets"
     authors:
-      - "OEIS Foundation Inc."
+      - "Philip Hall"
+    id: "https://doi.org/10.1112/jlms/s1-10.37.26"
+    type: paper
+    location: "Journal of the London Mathematical Society s1-10 (1935), no. 1, 26-30"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical attribution for Hall's marriage theorem (Crossref bibliographic record only; full historical article not read). The 3x3 case is proved from scratch in HallAndEgervary.lean with zero external hypotheses."
+  - title: "The Hungarian method for the assignment problem"
+    authors:
+      - "Harold W. Kuhn"
+    id: "https://doi.org/10.1002/nav.3800020109"
+    type: paper
+    location: "Naval Research Logistics Quarterly 2 (1955), no. 1-2, 83-97"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical attribution for the Hungarian-method formulation of J. Egerváry's 1931 weighted cover theorem (Crossref bibliographic record only; full historical article not read). The 3x3 case is proved from scratch in egervary_cover_3x3 with zero external hypotheses."
+  - title: "A survey of the Hadamard maximal determinant problem"
+    authors:
+      - "P. Browne"
+      - "R. Egan"
+      - "F. Hegarty"
+      - "P. Ó Catháin"
+    id: "https://doi.org/10.37236/10367"
+    type: paper
+    location: "Electron. J. Combin. 28 (2021), no. 4, #P4.41 (arXiv:2104.06756v4)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Open-access arXiv:2104.06756v4 PDF read in full. Background survey on the Hadamard maximal determinant problem and its parallelepiped volume interpretation; not a dependency of the Lean proofs."
+  - title: "Counting all regular tetrahedra in {0, 1, ..., n}^3"
+    authors:
+      - "E. J. Ionascu"
+    id: "https://arxiv.org/abs/0912.1062"
+    type: paper
+    location: "arXiv:0912.1062v1 (2009)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Open-access arXiv:0912.1062v1 PDF read in full. Background on counting regular lattice tetrahedra in {0,...,n}^3; not a dependency of the Lean proofs."
+  - title: "Enumeration of lattice polytopes by their volume"
+    authors:
+      - "G. Balletti"
+    id: "https://doi.org/10.1007/s00454-020-00187-y"
+    type: paper
+    location: "Discrete Comput. Geom. 65 (2021), 1087-1122 (arXiv:1811.03357v1)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Open-access arXiv:1811.03357v1 PDF read in full. Background on enumerating lattice polytopes by normalized volume; not a dependency of the Lean proofs."
+  - title: "OEIS A103656: Half the number of non-degenerate tetrahedra with vertices in {0,...,n}^3"
+    authors:
+      - "Hugo Pfoertner"
     id: "https://oeis.org/A103656"
     type: other
-    location: "https://oeis.org/A103656"
+    location: "https://oeis.org/A103656 (2005)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background neighbour record read from the OEIS API. Enumerates non-degenerate lattice tetrahedra in the (n+1)^3 grid without a displacement-indexed volume law; not a dependency of the Lean proofs."
+    note: "Background neighbour record by H. Pfoertner (2005) read from the OEIS API. Gives (1/2) times the number of non-degenerate lattice tetrahedra in the (n+1)^3 grid without a displacement-indexed volume law; not a dependency of the Lean proofs."
   - title: "OEIS A103657: Number of distinct volumes of tetrahedra with vertices in {0,...,n}^3"
     authors:
-      - "OEIS Foundation Inc."
+      - "Hugo Pfoertner"
     id: "https://oeis.org/A103657"
     type: other
-    location: "https://oeis.org/A103657"
+    location: "https://oeis.org/A103657 (2005)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background neighbour record read from the OEIS API. Counts distinct lattice-tetrahedron volumes in the cube grid without a displacement-indexed law; not a dependency of the Lean proofs."
+    note: "Background neighbour record by H. Pfoertner (2005) read from the OEIS API. Counts distinct lattice-tetrahedron volumes (including degenerate volume 0) in the cube grid without a displacement-indexed law; not a dependency of the Lean proofs."
   - title: "OEIS A366158: Number of distinct determinants of 3x3 matrices with entries in {0,...,n}"
     authors:
       - "OEIS Foundation Inc."
@@ -66,7 +114,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "100% pure-kernel Lean 4 (v4.35.0 with targeted Mathlib imports; zero sorry, zero native_decide, standard axioms only in Solution.lean and the LatticeTetrahedraDisplacement library; Challenge.lean intentionally holds Palomar Comparator sorry placeholders). All 13 compared theorems (6 core main theorem parts + 7 self-contained structural lemmas including the 3x3 Egervary cover theorem) are proved unconditionally with zero external hypotheses."
+  scope: "100% pure-kernel Lean 4 (v4.35.0 with targeted Mathlib imports; zero sorry, zero native_decide, standard axioms only in Solution.lean and the LatticeTetrahedraDisplacement library; Challenge.lean intentionally holds Palomar Comparator sorry placeholders). All 13 compared declarations (5 core main theorems + 8 supporting statements: the s = 3n boundary identity and 7 self-contained structural lemmas including the 3x3 Egervary cover theorem) are proved unconditionally with zero external hypotheses."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -122,4 +170,4 @@ alignment:
     - name: "upper_regime_attained"
       informal: "Main Theorem Part 4b: for every n >= 1 and 3n <= s <= 6n - 3 with balanced split (a, b, c) of s - 3n, four distinct points P in {0,...,n}^3 attain s(P) = s and D(P) = (n - a)(n - b)(n - c)."
     - name: "boundary_formulas_agree"
-      informal: "Main Theorem Part 4c: at s = 3n (for n >= 1), both regime formulas evaluate to n^3."
+      informal: "Supporting boundary identity: at s = 3n (for n >= 1), both regime formulas evaluate to n^3."

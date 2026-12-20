@@ -15,4 +15,4 @@ displacement law for lattice tetrahedra in `{0, ..., n}³` for every `n ≥ 1`.
 
 ## Trust Boundary
 
-All 13 compared theorems (6 core theorem parts + 7 structural lemmas) are proved unconditionally in pure-kernel Lean 4 with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero external hypotheses, and Lean's standard three axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
+All 13 compared declarations (5 core main theorems + 8 supporting statements: the `s = 3n` boundary identity and 7 structural lemmas) are proved unconditionally in pure-kernel Lean 4 with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero external hypotheses, and Lean's standard three axioms (`propext`, `Classical.choice`, `Quot.sound`) only.

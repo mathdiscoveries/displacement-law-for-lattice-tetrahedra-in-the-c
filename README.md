@@ -9,18 +9,19 @@ two inscribed regular tetrahedra `T₀, T₁` in `{0, ..., n}³` for every `n �
 - **Companion destination:** https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c
 - **License:** Apache-2.0
 
-## Main Results (`Challenge.lean`, 13 compared theorems)
+## Main Results (`Challenge.lean`, 13 compared declarations)
 
-Six core theorem parts (`comparator-roles.json` role `core`):
+Five core main theorems (`comparator-roles.json` role `core`):
 
 - `LatticeTetrahedraDisplacement.nondegenerate_displacement_le` (**Part 1**): every non-degenerate lattice tetrahedron `P ∈ {0, ..., n}³` (`n ≥ 1`, `D(P) > 0`) satisfies `s(P) ≤ 6n - 3`.
 - `LatticeTetrahedraDisplacement.lower_regime_bound` (**Part 2**): for `s(P) ≤ 3n` with balanced split `(a, b, c)` of `s(P)`, `D(P) ≤ n³ + (n - a)(n - b)(n - c)`.
 - `LatticeTetrahedraDisplacement.upper_regime_bound` (**Part 3**): for `3n ≤ s(P) ≤ 6n - 3` with balanced split `(a, b, c)` of `s(P) - 3n`, `D(P) ≤ (n - a)(n - b)(n - c)`.
 - `LatticeTetrahedraDisplacement.lower_regime_attained` (**Part 4a**): for every `n ≥ 1` and `0 ≤ s ≤ 3n`, four distinct grid points attain `s(P) = s` and `D(P) = n³ + (n - a)(n - b)(n - c)`.
 - `LatticeTetrahedraDisplacement.upper_regime_attained` (**Part 4b**): for every `n ≥ 1` and `3n ≤ s ≤ 6n - 3`, four distinct grid points attain `s(P) = s` and `D(P) = (n - a)(n - b)(n - c)`.
-- `LatticeTetrahedraDisplacement.boundary_formulas_agree` (**Part 4c**): at `s = 3n`, both regime formulas evaluate to `n³`.
 
-Seven self-contained structural lemmas (`comparator-roles.json` role `aux`):
+Eight supporting statements (`comparator-roles.json` role `aux`; boundary identity plus seven self-contained structural lemmas):
+
+- `LatticeTetrahedraDisplacement.boundary_formulas_agree` (**Boundary identity**): at `s = 3n`, both regime formulas evaluate to `n³`.
 
 - `LatticeTetrahedraDisplacement.balancedSplit_exists_unique`: existence and uniqueness of the balanced 3-part integer split.
 - `LatticeTetrahedraDisplacement.hadamard_reduction` (**Lemma 1**): `4 * D(P) = |det V|`, `s(P) = 6n - w(V)`, and row membership of `V` in `RD_n`.
@@ -65,7 +66,12 @@ lake build LatticeTetrahedraDisplacement.Sanity
 ## Prior Work
 
 - M. Hudelson, V. Klee, and D. Larman, [Largest j-simplices in d-cubes: some relatives of the Hadamard maximum determinant problem](https://doi.org/10.1016/0024-3795(95)00541-2), *Linear Algebra Appl.* 241–243 (1996), 519–598 (Zbl 0861.15004; verified from zbMATH review, full article not read) — solves the unconstrained maximum (`s = 0` endpoint `D = 2n³`).
-- OEIS Foundation Inc., [A103656](https://oeis.org/A103656) (number of lattice tetrahedra in `{0,...,n}³`), [A103657](https://oeis.org/A103657) (distinct volumes of lattice tetrahedra in `{0,...,n}³`), and [A366158](https://oeis.org/A366158) (distinct determinants of 3×3 matrices with entries in `{0,...,n}`).
+- P. Hall, [On representatives of subsets](https://doi.org/10.1112/jlms/s1-10.37.26), *J. London Math. Soc.* s1-10 (1935), no. 1, 26–30 (Crossref bibliographic record only; full historical article not read) — historical attribution for Hall's marriage theorem (the 3×3 case is proved from scratch in `HallAndEgervary.lean` with zero external hypotheses).
+- H. W. Kuhn, [The Hungarian method for the assignment problem](https://doi.org/10.1002/nav.3800020109), *Naval Res. Logist. Quart.* 2 (1955), no. 1–2, 83–97 (Crossref bibliographic record only; full historical article not read) — historical attribution for the Hungarian-method formulation of J. Egerváry's 1931 weighted cover theorem (the 3×3 case is proved from scratch in `egervary_cover_3x3` with zero external hypotheses).
+- P. Browne, R. Egan, F. Hegarty, and P. Ó Catháin, [A survey of the Hadamard maximal determinant problem](https://doi.org/10.37236/10367), *Electron. J. Combin.* 28 (2021), no. 4, #P4.41 (`arXiv:2104.06756v4`, full text read) — surveys Hadamard maximal determinant theory and its parallelepiped volume interpretation.
+- E. J. Ionascu, [Counting all regular tetrahedra in {0, 1, ..., n}³](https://arxiv.org/abs/0912.1062), `arXiv:0912.1062v1` (2009, full text read) — counts regular lattice tetrahedra in the cube grid.
+- G. Balletti, [Enumeration of lattice polytopes by their volume](https://doi.org/10.1007/s00454-020-00187-y), *Discrete Comput. Geom.* 65 (2021), 1087–1122 (`arXiv:1811.03357v1`, full text read) — enumerates lattice polytopes by normalized volume.
+- H. Pfoertner (2005), OEIS [A103656](https://oeis.org/A103656) (half the number of non-degenerate lattice tetrahedra in `{0,...,n}³`) and [A103657](https://oeis.org/A103657) (number of distinct volumes of 4-point lattice tetrahedra in `{0,...,n}³`, including volume 0); OEIS Foundation Inc. (2023), [A366158](https://oeis.org/A366158) (number of distinct determinants of 3×3 matrices with entries in `{0,...,n}`).
 
 ## Provenance and Review Status
 

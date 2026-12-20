@@ -18,12 +18,12 @@ sources:
   - title: "Displacement Law for Lattice Tetrahedra in the Cube: Balanced-Product Maxima"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c"
+    id: "https://doi.org/10.5281/zenodo.25465047"
     type: paper
-    location: "https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c"
+    location: "https://doi.org/10.5281/zenodo.25465047"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination stating the lattice-tetrahedron displacement law formalized across all 13 compared theorems in this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination stating the lattice-tetrahedron displacement law formalized across all 13 compared theorems in this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/displacement-law-for-lattice-tetrahedra-in-the-c."
   - title: "Largest j-simplices in d-cubes: some relatives of the Hadamard maximum determinant problem"
     authors:
       - "M. Hudelson"

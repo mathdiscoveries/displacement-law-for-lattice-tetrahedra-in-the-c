@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "detail": "70 subsets",
+      "name": "raw_exhaustive_n1",
+      "ok": true
+    },
+    {
+      "detail": "17550 subsets",
+      "name": "raw_exhaustive_n2",
+      "ok": true
+    },
+    {
+      "detail": "690 (n, s) pairs",
+      "name": "witnesses_all",
+      "ok": true
+    },
+    {
+      "detail": "2744 triples, 48 > 4",
+      "name": "rd1_vertex_triples",
+      "ok": true
+    },
+    {
+      "detail": "n=2, s=4 pair A vs B",
+      "name": "nonuniqueness_n2_s4",
+      "ok": true
+    },
+    {
+      "detail": "729 grid points",
+      "name": "poly_certificate_729",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "raw_nmax",
+      "note": "input_param: max n for raw exhaustive check",
+      "raw": "2"
+    },
+    {
+      "key": "witness_nmax",
+      "note": "input_param: max n for witness replay",
+      "raw": "15"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "n3_profile_row1": "54 & 45 & 39 & 35 & 31 & 29 & 28 & 27 \\\\",
+    "n3_profile_row2": "27 & 27 & 18 & 12 & 8 & 4 & 2 & 1 \\\\"
+  },
+  "values": {
+    "n3_s_max": {
+      "auxiliary": false,
+      "key": "n3_s_max",
+      "note": "ceiling 6n - 3 for n = 3",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "n3_v0": {
+      "auxiliary": false,
+      "key": "n3_v0",
+      "note": "M_3(0)",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "n3_v9": {
+      "auxiliary": false,
+      "key": "n3_v9",
+      "note": "M_3(9) transition value",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "n4_s_max": {
+      "auxiliary": false,
+      "key": "n4_s_max",
+      "note": "ceiling 6n - 3 for n = 4",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "n4_v0": {
+      "auxiliary": false,
+      "key": "n4_v0",
+      "note": "M_4(0)",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "n4_v12": {
+      "auxiliary": false,
+      "key": "n4_v12",
+      "note": "M_4(12) transition value",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "poly_cert_cases": {
+      "auxiliary": false,
+      "key": "poly_cert_cases",
+      "note": "integer grid checks of Lemma 13 certificate",
+      "ratio": null,
+      "raw": "729",
+      "tex": "729",
+      "word": "seven hundred twenty-nine"
+    },
+    "raw_nmax": {
+      "auxiliary": false,
+      "key": "raw_nmax",
+      "note": "input_param: max n for raw exhaustive check",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "raw_subsets_1": {
+      "auxiliary": false,
+      "key": "raw_subsets_1",
+      "note": "4-point subsets in {0,1}^3",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "raw_subsets_2": {
+      "auxiliary": false,
+      "key": "raw_subsets_2",
+      "note": "4-point subsets in {0,1,2}^3",
+      "ratio": null,
+      "raw": "17550",
+      "tex": "17{,}550",
+      "word": "seventeen thousand five hundred fifty"
+    },
+    "raw_subsets_total": {
+      "auxiliary": false,
+      "key": "raw_subsets_total",
+      "note": "total raw exhaustive subsets",
+      "ratio": null,
+      "raw": "17620",
+      "tex": "17{,}620",
+      "word": "seventeen thousand six hundred twenty"
+    },
+    "rd_vertex_triples": {
+      "auxiliary": false,
+      "key": "rd_vertex_triples",
+      "note": "ordered vertex triples of RD_1",
+      "ratio": null,
+      "raw": "2744",
+      "tex": "2744",
+      "word": "two thousand seven hundred forty-four"
+    },
+    "witness_cases": {
+      "auxiliary": false,
+      "key": "witness_cases",
+      "note": "total (n, s) witness pairs checked",
+      "ratio": null,
+      "raw": "690",
+      "tex": "690",
+      "word": "six hundred ninety"
+    },
+    "witness_nmax": {
+      "auxiliary": false,
+      "key": "witness_nmax",
+      "note": "input_param: max n for witness replay",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    }
+  }
+}
